@@ -1,25 +1,33 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
+import { BrandLogo } from "./components/brand-logo";
+import { ContactForm } from "./components/contact-form";
+import { GatewayWorkbench } from "./components/gateway-workbench";
 import { Icon, type IconName } from "./components/icons";
+import { Navigation, RevealObserver } from "./components/interactive";
 import {
-  CopyEmail,
-  GatewayPreview,
-  Navigation,
-  RevealObserver,
-} from "./components/interactive";
-import { NeuralOrb } from "./components/neural-orb";
-import aegisScreenshot from "../public/projects/aegis-gameplay.png";
-
-const github = "https://github.com/ZelWolf";
-const email = "chaudhryananay@gmail.com";
+  contributions,
+  credentials,
+  experience,
+  flagship,
+  profile,
+  projects,
+  skills,
+  type Credential,
+  type Project,
+} from "./content/portfolio";
+import zeltrailClock from "../public/projects/zeltrail-clock.webp";
 
 function ExternalLink({
   href,
   children,
   className = "text-link",
+  icon = "arrow",
 }: {
   href: string;
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
+  icon?: IconName;
 }) {
   return (
     <a
@@ -29,33 +37,45 @@ function ExternalLink({
       className={className}
     >
       {children}
-      <Icon name="arrow" size={16} />
+      <Icon name={icon} size={15} />
     </a>
+  );
+}
+
+function SocialLinks() {
+  return (
+    <div className="social-links">
+      <ExternalLink href={profile.github} icon="github">
+        <Icon name="github" size={19} /> GitHub
+      </ExternalLink>
+      <ExternalLink href={profile.linkedin} icon="linkedin">
+        <Icon name="linkedin" size={18} /> LinkedIn
+      </ExternalLink>
+    </div>
   );
 }
 
 function SectionHeading({
   id,
   number,
-  eyebrow,
   title,
-  children,
+  description,
 }: {
   id: string;
   number: string;
-  eyebrow: string;
   title: string;
-  children?: React.ReactNode;
+  description: string;
 }) {
   return (
     <div className="section-heading" data-reveal>
-      <div>
-        <p className="eyebrow">
-          <span>{number} /</span> {eyebrow}
-        </p>
-        <h2 id={id}>{title}</h2>
+      <div className="section-title">
+        <span className="section-number">{number}</span>
+        <h2 id={id}>
+          {title}
+          <span>.</span>
+        </h2>
       </div>
-      {children}
+      <p>{description}</p>
     </div>
   );
 }
@@ -70,25 +90,176 @@ function Tags({ items }: { items: string[] }) {
   );
 }
 
-const skills: { icon: IconName; title: string; items: string }[] = [
-  {
-    icon: "spark",
-    title: "AI & language models",
-    items:
-      "PyTorch · Transformers · LangChain · LangGraph · RAG · ChromaDB · Presidio",
-  },
-  {
-    icon: "code",
-    title: "Software & data",
-    items:
-      "Python · JavaScript · SQL · FastAPI · React · Next.js · Pandas · scikit-learn",
-  },
-  {
-    icon: "layers",
-    title: "Shipping & orchestration",
-    items: "Docker · Git · GitHub Actions · Linux · Azure · Apache Airflow",
-  },
-];
+function ProjectVisual({ project }: { project: Project }) {
+  if (project.image)
+    return (
+      <div className="project-art custom-project-art">
+        <Image
+          src={project.image.src}
+          alt={project.image.alt}
+          fill
+          sizes="(max-width: 600px) 90vw, (max-width: 800px) 45vw, 380px"
+        />
+      </div>
+    );
+  if (project.id === "zeltrail")
+    return (
+      <div className="project-art zeltrail-art">
+        <span className="art-corner mono">ZELTRAIL / PERSONAL TOOLS</span>
+        <div className="zeltrail-type">
+          Your time.
+          <br />
+          <em>Your territory.</em>
+        </div>
+        <Image
+          src={zeltrailClock}
+          alt="ZelTrail’s illustrated wolf curled around a focus clock"
+          sizes="(max-width: 700px) 85vw, 320px"
+          placeholder="blur"
+        />
+        <span className="art-bottom">
+          <span className="status-dot" /> A little room to focus.
+        </span>
+      </div>
+    );
+  if (project.id === "sentimentscope")
+    return (
+      <div className="project-art sentiment-art">
+        <span className="art-corner mono">TRAINED FROM RANDOM WEIGHTS</span>
+        <div className="model-shape" aria-hidden="true">
+          <div>
+            Tokens<span>128</span>
+          </div>
+          <Icon name="down" size={12} />
+          <div>
+            Transformer<span>4 layers</span>
+          </div>
+          <Icon name="down" size={12} />
+          <div className="model-output">
+            <span>Positive</span>
+            <span>Negative</span>
+          </div>
+        </div>
+        <span className="art-bottom">
+          <strong>75.9%</strong> test accuracy · IMDb
+        </span>
+      </div>
+    );
+  if (project.id !== "zelwolf")
+    return (
+      <div className="project-art generic-project-art">
+        <span className="art-corner mono">
+          {project.category.toUpperCase()}
+        </span>
+        <Icon name="code" size={35} />
+        <span className="generic-project-name">{project.name}</span>
+        <span className="art-bottom">
+          {project.technologies.slice(0, 3).join(" / ")}
+        </span>
+      </div>
+    );
+  return (
+    <div className="project-art utilities-art">
+      <span className="art-corner mono">ZELWOLF.COM</span>
+      <div className="utility-name">
+        Small tools.
+        <br />
+        <em>Less friction.</em>
+      </div>
+      <div className="utility-icons" aria-hidden="true">
+        <span>
+          <Icon name="file" size={25} />
+          Files
+        </span>
+        <span>
+          <Icon name="code" size={25} />
+          Code
+        </span>
+        <span>
+          <Icon name="clock" size={25} />
+          Focus
+        </span>
+      </div>
+      <span className="art-bottom">Runs in your browser.</span>
+    </div>
+  );
+}
+
+function ProjectCard({ project, index }: { project: Project; index: number }) {
+  return (
+    <article className={`project-card project-${project.id}`} data-reveal>
+      <a
+        className="project-art-link"
+        href={project.live || project.repository}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Open ${project.name}`}
+      >
+        <ProjectVisual project={project} />
+        <span className="project-art-arrow">
+          <Icon name="arrow" size={18} />
+        </span>
+      </a>
+      <div className="project-card-body">
+        <p className="project-category">
+          <span>{project.category}</span>
+          <span>0{index + 2}</span>
+        </p>
+        <h3>{project.name}</h3>
+        <p className="project-description">{project.description}</p>
+        <Tags items={project.technologies} />
+        <p className="project-note">{project.note}</p>
+        <div className="project-card-links">
+          {project.live && (
+            <ExternalLink href={project.live}>Visit site</ExternalLink>
+          )}
+          {project.repository && (
+            <ExternalLink
+              href={project.repository}
+              className="text-link source-link"
+            >
+              <Icon name="github" size={15} /> Source
+            </ExternalLink>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function CredentialCard({ credential }: { credential: Credential }) {
+  const content = (
+    <>
+      <div className="credential-top">
+        <BrandLogo brand={credential.brand} />
+        {credential.featured && (
+          <span className="credential-highlight">
+            {credential.brand === "aws" ? "SCHOLARSHIP" : "CERTIFIED"}
+          </span>
+        )}
+        {credential.href && <Icon name="arrow" size={15} />}
+      </div>
+      <h3>{credential.title}</h3>
+      <p>{credential.detail}</p>
+    </>
+  );
+  return credential.href ? (
+    <a
+      className={`credential-card ${credential.featured ? "credential-featured" : ""}`}
+      href={credential.href}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {content}
+    </a>
+  ) : (
+    <article
+      className={`credential-card ${credential.featured ? "credential-featured" : ""}`}
+    >
+      {content}
+    </article>
+  );
+}
 
 export default function Home() {
   return (
@@ -98,58 +269,71 @@ export default function Home() {
       </a>
       <Navigation />
       <RevealObserver />
-      <main id="main" className="container">
+      <main id="main" className="shell">
         <section id="home" className="hero" aria-labelledby="hero-title">
-          <div className="hero-copy">
-            <a href="#contact" className="availability">
-              <span className="status-dot" /> OPEN TO JUNIOR AI ENGINEER ROLES
+          <div className="hero-topline">
+            <p className="micro-label">
+              PERSONAL WEBSITE / {new Date().getFullYear()}
+            </p>
+            <a className="availability" href="#contact">
+              <span className="status-dot" /> Open to opportunities{" "}
               <Icon name="arrow" size={13} />
             </a>
-            <p className="hero-intro">
-              Hi, I’m Ananay Chaudhry <span className="intro-line" />
-            </p>
-            <h1 id="hero-title">
-              Building AI.
-              <br />
-              <span>With intention.</span>
-            </h1>
-            <p className="hero-description">
-              An AI engineer with a builder’s curiosity. I turn ideas into
-              useful software, explore how models work, and care about the
-              details that make systems trustworthy.
-            </p>
-            <div className="hero-actions">
-              <a className="button button-primary" href="#projects">
-                Explore my work <Icon name="down" size={17} />
-              </a>
-              <a
-                className="button button-secondary"
-                href="/resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                View resume <Icon name="arrow" size={17} />
-              </a>
+          </div>
+          <div className="hero-grid">
+            <div className="hero-identity">
+              <p className="hero-greeting">Hello. I’m</p>
+              <h1 id="hero-title">
+                Ananay
+                <br />
+                <span>Chaudhry</span>
+                <span className="name-period">.</span>
+              </h1>
+              <div className="hero-roles">
+                {profile.roles.map((role) => (
+                  <span key={role}>{role}</span>
+                ))}
+              </div>
             </div>
-            <div className="hero-socials">
-              <ExternalLink href={github}>GitHub</ExternalLink>
-              <ExternalLink href="https://www.linkedin.com/in/ananaychaudhry/">
-                LinkedIn
-              </ExternalLink>
-              <a href={`mailto:${email}`}>
-                Email <Icon name="arrow" size={13} />
+            <div className="hero-details">
+              <span className="hero-annotation">
+                A bit about the person
+                <br />
+                <span>behind the code ↙</span>
+              </span>
+              <p className="hero-description">{profile.introduction}</p>
+              <a href="#projects" className="button button-primary">
+                See what I’m building <Icon name="down" size={16} />
               </a>
+              <SocialLinks />
+              <div className="hero-location">
+                <span className="location-cross" aria-hidden="true">
+                  +
+                </span>
+                {profile.location}
+                <span>Available for AI & backend roles</span>
+              </div>
             </div>
           </div>
-          <NeuralOrb />
-          <div className="hero-footnote">
-            <span>
-              AI ENGINEERING <span className="footnote-plus">+</span> SOFTWARE{" "}
-              <span className="footnote-plus">+</span> CURIOSITY
-            </span>
-            <a href="#projects">
-              SCROLL TO EXPLORE <Icon name="down" size={13} />
-            </a>
+          <div className="hero-index">
+            <p>
+              <Icon name="terminal" size={17} />
+              <span>Linux on the desk. Python in the editor.</span>
+            </p>
+            <div>
+              <a href="#projects">
+                <strong>{String(projects.length + 1).padStart(2, "0")}</strong>{" "}
+                PROJECTS
+              </a>
+              <a href="#experience">
+                <strong>{String(experience.length).padStart(2, "0")}</strong>{" "}
+                WORK ROLES
+              </a>
+              <a href="#credentials">
+                <strong>{String(credentials.length).padStart(2, "0")}</strong>{" "}
+                CREDENTIALS
+              </a>
+            </div>
           </div>
         </section>
 
@@ -161,515 +345,298 @@ export default function Home() {
           <SectionHeading
             id="projects-title"
             number="01"
-            eyebrow="SELECTED WORK"
-            title="From curiosity to code."
-          >
-            <p>
-              A few things I’ve built.
-              <br />
-              Each one taught me something new.
-            </p>
-          </SectionHeading>
-          <article className="featured-project" data-reveal>
-            <div className="featured-content">
-              <div className="project-topline">
-                <span className="featured-label">
-                  <Icon name="spark" size={13} /> FLAGSHIP PROJECT
-                </span>
-                <span className="project-index">01 / 04</span>
-              </div>
-              <div className="featured-title">
-                <span className="project-symbol">
-                  <Icon name="shield" size={27} />
+            title="Selected projects"
+            description="Working software, experiments, and things I use myself."
+          />
+          <article className="flagship-project" data-reveal>
+            <div className="flagship-top">
+              <span className="project-label">
+                <span className="status-dot" /> FEATURED PROJECT
+              </span>
+              <span className="mono">01 / AI APPLICATION SECURITY</span>
+            </div>
+            <div className="flagship-grid">
+              <div className="flagship-copy">
+                <span className="flagship-symbol">
+                  <Icon name="shield" size={28} />
                 </span>
                 <h3>
-                  Sentinel<span>AI Trust Gateway</span>
+                  {flagship.name}
+                  <span>{flagship.subtitle}</span>
                 </h3>
+                <p className="flagship-description">{flagship.description}</p>
+                <Tags items={flagship.technologies} />
+                <div className="flagship-metrics">
+                  {flagship.metrics.map((metric) => (
+                    <div key={metric.label}>
+                      <strong>{metric.value}</strong>
+                      <span>{metric.label}</span>
+                    </div>
+                  ))}
+                </div>
+                <p className="metric-note">
+                  Results from the project’s evaluation suite.
+                </p>
+                <ExternalLink
+                  href={flagship.repository}
+                  className="text-link repository-link"
+                >
+                  <Icon name="github" size={17} /> Read the code
+                </ExternalLink>
+                <div className="project-notes">
+                  <details>
+                    <summary>
+                      What I built <Icon name="chevron" size={14} />
+                    </summary>
+                    <p>
+                      An asynchronous FastAPI gateway with deterministic
+                      detection, a LangGraph policy workflow, SQLite audit logs,
+                      and a Streamlit dashboard. Packaged with Docker Compose.
+                    </p>
+                  </details>
+                  <details>
+                    <summary>
+                      What I learned <Icon name="chevron" size={14} />
+                    </summary>
+                    <p>
+                      Fast rules and model reasoning solve different problems.
+                      The useful part was deciding when to stop early, when to
+                      ask for context, and how to evaluate both without hiding
+                      mistakes in one accuracy number.
+                    </p>
+                  </details>
+                </div>
               </div>
-              <p className="featured-description">
-                A security checkpoint between an application and its LLM.
-                Inspects requests, redacts personal data, and evaluates policy
-                violations before they reach the model.
-              </p>
-              <ul className="feature-list">
-                <li>
-                  <Icon name="check" size={14} /> Fast, deterministic PII and
-                  secret detection
-                </li>
-                <li>
-                  <Icon name="check" size={14} /> Context-aware policy checks
-                  with LangGraph & RAG
-                </li>
-                <li>
-                  <Icon name="check" size={14} /> Audit logs and a Streamlit
-                  monitoring dashboard
-                </li>
-              </ul>
-              <div className="project-metrics">
-                <div>
-                  <strong>150</strong>
-                  <span>evaluation cases</span>
-                </div>
-                <div>
-                  <strong>
-                    96.7<span>%</span>
-                  </strong>
-                  <span>decision accuracy</span>
-                </div>
-                <div>
-                  <strong>
-                    17.9<span>ms</span>
-                  </strong>
-                  <span>avg. layer 1 latency</span>
-                </div>
-              </div>
-              <p className="metric-note">
-                Project evaluation results; not a production benchmark.
-              </p>
-              <Tags
-                items={["Python", "FastAPI", "LangGraph", "ChromaDB", "Docker"]}
-              />
-              <ExternalLink
-                href={`${github}/ai-trust-gateway`}
-                className="text-link featured-link"
-              >
-                Explore the repository
-              </ExternalLink>
-            </div>
-            <div className="featured-visual">
-              <GatewayPreview />
+              <GatewayWorkbench />
             </div>
           </article>
-
           <div className="project-grid">
-            <article className="project-card" data-reveal>
-              <a
-                className="project-visual sentiment-visual"
-                href={`${github}/movie_sentiment_analysis`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="View SentimentScope on GitHub"
-              >
-                <div className="sentiment-window">
-                  <div className="mini-window-header">
-                    <span className="tiny-dot" /> SENTIMENTSCOPE
-                    <span>IMDB / EVALUATION</span>
-                  </div>
-                  <div className="sentiment-score">
-                    <strong>
-                      75.9<span>%</span>
-                    </strong>
-                    <span>
-                      test accuracy
-                      <br />
-                      <span className="muted">25,000 movie reviews</span>
-                    </span>
-                  </div>
-                  <div className="accuracy-chart" aria-hidden="true">
-                    <div>
-                      <span style={{ height: "49%" }} />
-                      <small>Epoch 1</small>
-                    </div>
-                    <div>
-                      <span style={{ height: "68%" }} />
-                      <small>Epoch 2</small>
-                    </div>
-                    <div>
-                      <span style={{ height: "85%" }} />
-                      <small>Epoch 3</small>
-                    </div>
-                  </div>
-                </div>
-                <span className="visual-arrow">
-                  <Icon name="arrow" />
-                </span>
-              </a>
-              <div className="project-card-content">
-                <p className="project-category">
-                  MACHINE LEARNING <span>02 / 04</span>
-                </p>
-                <h3>SentimentScope</h3>
-                <p>
-                  A small Transformer, built and trained from scratch in PyTorch
-                  to classify movie reviews. No pretrained model weights.
-                </p>
-                <Tags items={["PyTorch", "Transformers", "NLP"]} />
-                <ExternalLink href={`${github}/movie_sentiment_analysis`}>
-                  View project
-                </ExternalLink>
-              </div>
-            </article>
-            <article className="project-card" data-reveal>
-              <a
-                className="project-visual aegis-visual"
-                href={`${github}/aegis-neural-defense`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="View Aegis Neural Defense game on GitHub"
-              >
-                <Image
-                  src={aegisScreenshot}
-                  alt="Aegis tower defense gameplay with a circuit battlefield and defense nodes"
-                  sizes="(max-width: 650px) 90vw, (max-width: 1000px) 45vw, 360px"
-                  placeholder="blur"
-                />
-                <span className="game-label">
-                  <span className="tiny-dot" /> BUILT FOR FUN
-                </span>
-                <span className="visual-arrow">
-                  <Icon name="arrow" />
-                </span>
-              </a>
-              <div className="project-card-content">
-                <p className="project-category">
-                  CREATIVE CODING <span>03 / 04</span>
-                </p>
-                <h3>Aegis: Neural Defense</h3>
-                <p>
-                  Security concepts meet tower defense. A browser game with a
-                  Canvas battlefield, upgradeable defenses, and procedural
-                  audio.
-                </p>
-                <Tags items={["React", "TypeScript", "Canvas"]} />
-                <ExternalLink href={`${github}/aegis-neural-defense`}>
-                  Explore the game
-                </ExternalLink>
-              </div>
-            </article>
-            <article className="project-card" data-reveal>
-              <a
-                className="project-visual utility-visual"
-                href="https://zelwolf.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Visit ZelWolf utility site"
-              >
-                <div className="utility-window">
-                  <div className="utility-brand">
-                    ZelWolf<span>.</span>
-                    <span>SMALL TOOLS. LESS FRICTION.</span>
-                  </div>
-                  <div className="utility-tools">
-                    <div>
-                      <Icon name="file" size={23} />
-                      <span>File tools</span>
-                    </div>
-                    <div>
-                      <Icon name="code" size={23} />
-                      <span>Dev tools</span>
-                    </div>
-                    <div>
-                      <Icon name="layers" size={23} />
-                      <span>Goal tracker</span>
-                    </div>
-                  </div>
-                  <div className="utility-bottom">
-                    <span className="tiny-dot" /> LOCAL BY DEFAULT{" "}
-                    <span>↗</span>
-                  </div>
-                </div>
-                <span className="visual-arrow">
-                  <Icon name="arrow" />
-                </span>
-              </a>
-              <div className="project-card-content">
-                <p className="project-category">
-                  INDEPENDENT BUILDING <span>04 / 04</span>
-                </p>
-                <h3>The ZelWolf toolkit</h3>
-                <p>
-                  My corner of the web for practical tools: file conversion,
-                  developer utilities, and a goal tracker. Simple, private, and
-                  free to use.
-                </p>
-                <Tags items={["Web tools", "Privacy", "Side projects"]} />
-                <ExternalLink href="https://zelwolf.com">
-                  Visit zelwolf.com
-                </ExternalLink>
-              </div>
-            </article>
+            {projects.map((project, index) => (
+              <ProjectCard key={project.id} project={project} index={index} />
+            ))}
           </div>
-          <div className="projects-end" data-reveal>
-            <span>More experiments, notebooks, and work in progress.</span>
-            <ExternalLink href={github}>Find me on GitHub</ExternalLink>
+          <div className="section-end">
+            <p>The rest lives on GitHub.</p>
+            <ExternalLink href={profile.github}>
+              Browse repositories <Icon name="github" size={15} />
+            </ExternalLink>
           </div>
         </section>
 
         <section
           id="experience"
-          className="section experience-section"
+          className="section"
           aria-labelledby="experience-title"
         >
           <SectionHeading
             id="experience-title"
             number="02"
-            eyebrow="EXPERIENCE"
-            title="Learning by doing."
-          >
-            <a
-              href="/resume.pdf"
-              className="text-link"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Full resume <Icon name="arrow" size={16} />
-            </a>
-          </SectionHeading>
+            title="Work experience"
+            description="Client work and an internship. Real problems to learn from."
+          />
           <div className="experience-list">
-            <article className="experience-item" data-reveal>
-              <div className="experience-meta">
-                <span className="experience-date">OCT — NOV 2026</span>
-                <span className="experience-type">Freelance · Remote, UK</span>
-              </div>
-              <div className="experience-body">
-                <div className="experience-title">
-                  <h3>Software Engineer</h3>
-                  <span>Dream Property Guru Limited</span>
+            {experience.map((job, index) => (
+              <article className="experience-row" data-reveal key={job.company}>
+                <div className="experience-index mono">0{index + 1}</div>
+                <div className="experience-meta">
+                  <span className="experience-period">{job.period}</span>
+                  <span>{job.type}</span>
+                  <small>{job.location}</small>
                 </div>
-                <p>
-                  Helped modernize a WordPress property platform with Next.js,
-                  React, and a Laravel backend. Owned features from API
-                  integration to deployment, using AI coding tools with manual
-                  code review.
-                </p>
-                <ul>
-                  <li>
-                    Shipped radius search, property filters, HubSpot
-                    integration, and technical SEO.
-                  </li>
-                  <li>
-                    Reduced featured-property load time from 8.35s to 4.2s in
-                    development benchmarks through caching and request
-                    optimization.
-                  </li>
-                </ul>
-                <Tags
-                  items={[
-                    "Next.js",
-                    "React",
-                    "REST APIs",
-                    "AI-assisted development",
-                  ]}
-                />
-              </div>
-            </article>
-            <article className="experience-item" data-reveal>
-              <div className="experience-meta">
-                <span className="experience-date">JUN — AUG 2025</span>
-                <span className="experience-type">
-                  Internship · Remote, India
-                </span>
-              </div>
-              <div className="experience-body">
-                <div className="experience-title">
-                  <h3>Machine Learning Intern</h3>
-                  <span>Pratinik Infotech</span>
+                <div className="experience-body">
+                  <div className="experience-role">
+                    <h3>{job.role}</h3>
+                    <span>{job.company}</span>
+                  </div>
+                  <p>{job.summary}</p>
+                  <ul>
+                    {job.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                  <Tags items={job.technologies} />
                 </div>
-                <p>
-                  Built an NLP pipeline to organize 78,312 unlabeled support
-                  tickets into five categories for automated routing.
-                </p>
-                <ul>
-                  <li>
-                    Combined TF-IDF, NMF, and part-of-speech tagging to create
-                    training labels.
-                  </li>
-                  <li>
-                    Trained an XGBoost classifier with a 0.91 F1-score and 6.5
-                    ms inference latency in project evaluation.
-                  </li>
-                </ul>
-                <Tags items={["Python", "NLP", "scikit-learn", "XGBoost"]} />
-              </div>
-            </article>
+              </article>
+            ))}
           </div>
         </section>
 
-        <section
-          id="about"
-          className="section about-section"
-          aria-labelledby="about-title"
-        >
+        <section id="about" className="section" aria-labelledby="about-title">
           <SectionHeading
             id="about-title"
             number="03"
-            eyebrow="A LITTLE ABOUT ME"
-            title="Engineer. Learner. Builder."
+            title="The person & the tools"
+            description="AI, backend systems, and a long list of things to understand."
           />
           <div className="about-grid">
             <div className="about-copy" data-reveal>
-              <p className="about-lead">
-                I like understanding how things work.
+              <p className="about-opening">
+                I like computers.
                 <br />
-                <span>Then building something with it.</span>
+                <em>And figuring things out.</em>
               </p>
               <p>
-                I’m an Electronics and Communication Engineering graduate from
-                JIIT, Noida, working toward my first full-time AI engineering
-                role.
+                I studied Electronics and Communication Engineering at JIIT,
+                Noida. Somewhere between coursework, Python notebooks, and
+                fixing things on Linux, software became the part I wanted to
+                spend more time on.
               </p>
               <p>
-                My projects move between language models, backend systems, and
-                the occasional game. I learn best by building, testing my
-                assumptions, and making the next version a little better.
+                These days I’m interested in how language models fit into actual
+                applications: the APIs around them, the data they use, and the
+                checks they need.
               </p>
               <p>
-                I use AI coding tools as part of my workflow, and take
-                responsibility for reviewing, debugging, and understanding what
-                I ship.
+                I also make small web tools. Some solve a daily annoyance. Some
+                are just a good excuse to learn something.
               </p>
-              <div className="education">
-                <span className="education-icon">
-                  <Icon name="code" size={20} />
-                </span>
-                <div>
-                  <strong>B.Tech · Electronics & Communication</strong>
-                  <span>Jaypee Institute of Information Technology</span>
-                  <small>2022 — 2026 · Noida, India</small>
-                </div>
-              </div>
-              <div className="scholar-note">
-                <Icon name="spark" size={17} />
-                <p>
-                  <strong>AWS AI & ML Scholar 2026</strong>
-                  <span>
-                    Selected among the top 4.5% of 100,000 applicants.
-                  </span>
-                </p>
+              <p>
+                I use AI coding tools, then review, debug, and test the work
+                myself.
+              </p>
+              <div className="education-note">
+                <span className="micro-label">EDUCATION</span>
+                <strong>B.Tech, Electronics & Communication</strong>
+                <span>Jaypee Institute of Information Technology</span>
+                <span>2022 to 2026 · Noida, India</span>
               </div>
             </div>
-            <div className="skills-panel" id="skills" data-reveal>
-              <p className="eyebrow">MY WORKING TOOLKIT</p>
-              <p className="skills-intro">
-                Tools I’ve worked with across projects, coursework, and client
-                work.
+            <div className="toolkit" data-reveal>
+              <div className="toolkit-heading">
+                <Icon name="terminal" size={19} />
+                <h3>The working toolkit</h3>
+              </div>
+              <p className="toolkit-description">
+                Used across projects, coursework, and client work.
               </p>
-              {skills.map((skill) => (
-                <div className="skill-group" key={skill.title}>
-                  <span className="skill-icon">
-                    <Icon name={skill.icon} size={19} />
-                  </span>
+              {skills.map((group, index) => (
+                <div className="skill-group" key={group.title}>
+                  <span className="skill-number mono">0{index + 1}</span>
                   <div>
-                    <h3>{skill.title}</h3>
-                    <p>{skill.items}</p>
+                    <h4>{group.title}</h4>
+                    <ul>
+                      {group.items.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
                   </div>
                 </div>
               ))}
-              <div className="toolkit-note">
-                <span className="tiny-dot" /> Learning continuously. Building
-                deliberately.
-              </div>
             </div>
           </div>
         </section>
 
         <section
-          id="certs"
-          className="certifications-section"
-          aria-labelledby="certs-title"
-          data-reveal
+          id="credentials"
+          className="section credentials-section"
+          aria-labelledby="credentials-title"
         >
-          <div className="credentials-heading">
-            <p className="eyebrow">CONTINUED LEARNING</p>
-            <h2 id="certs-title">A few milestones along the way.</h2>
+          <SectionHeading
+            id="credentials-title"
+            number="04"
+            title="Credentials & learning"
+            description="Certifications, a scholarship, and the subjects I’ve spent time on."
+          />
+          <div className="featured-credentials" data-reveal>
+            {credentials
+              .filter((credential) => credential.featured)
+              .map((credential) => (
+                <CredentialCard
+                  key={credential.title}
+                  credential={credential}
+                />
+              ))}
           </div>
-          <div className="certification-grid">
-            <a
-              className="certification-card"
-              href="/certificates/ai-orchestration.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="cert-logo astro-logo">
-                a<span>✳</span>
-              </span>
-              <div>
-                <span className="cert-issuer">ASTRONOMER</span>
-                <h3>AI Orchestration Fundamentals</h3>
-                <span className="cert-detail">Certified · December 2026</span>
-              </div>
-              <Icon name="arrow" size={16} />
-            </a>
-            <div className="certification-card">
-              <span className="cert-logo microsoft-logo" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-                <i />
-              </span>
-              <div>
-                <span className="cert-issuer">MICROSOFT</span>
-                <h3>Azure AI Cloud Developer Associate</h3>
-                <span className="cert-detail">
-                  Microsoft Certified · AI-200
-                </span>
-              </div>
-            </div>
-            <div className="certification-card">
-              <span className="cert-logo airflow-logo">
-                <Icon name="layers" size={26} />
-              </span>
-              <div>
-                <span className="cert-issuer">ASTRONOMER</span>
-                <h3>Apache Airflow</h3>
-                <span className="cert-detail">
-                  Certification · Workflow orchestration
-                </span>
-              </div>
-            </div>
+          <div className="credential-grid" data-reveal>
+            {credentials
+              .filter((credential) => !credential.featured)
+              .map((credential) => (
+                <CredentialCard
+                  key={credential.title}
+                  credential={credential}
+                />
+              ))}
           </div>
         </section>
+
+        {contributions.length > 0 && (
+          <section
+            id="open-source"
+            className="section"
+            aria-labelledby="contributions-title"
+          >
+            <SectionHeading
+              id="contributions-title"
+              number="05"
+              title="Open source"
+              description="Issues, documentation, and code contributed to other projects."
+            />
+            <div className="contributions-list">
+              {contributions.map((contribution) => (
+                <a
+                  href={contribution.href}
+                  key={contribution.href}
+                  className="contribution-row"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span className="micro-label">
+                    {contribution.type} · {contribution.date}
+                  </span>
+                  <h3>
+                    {contribution.title}
+                    <Icon name="arrow" size={18} />
+                  </h3>
+                  <span className="mono">{contribution.repository}</span>
+                  <p>{contribution.summary}</p>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
 
         <section
           id="contact"
-          className="contact-section"
+          className="section contact-section"
           aria-labelledby="contact-title"
-          data-reveal
         >
-          <div className="contact-decoration" aria-hidden="true">
-            ✳
-          </div>
-          <p className="eyebrow">
-            <span className="status-dot" /> WHAT’S NEXT?
-          </p>
-          <h2 id="contact-title">
-            Good work starts
-            <br />
-            with a <span>conversation.</span>
-          </h2>
-          <p>
-            I’m looking for a team where I can contribute, keep learning,
-            <br className="desktop-break" /> and build useful AI systems. Have
-            something in mind?
-          </p>
-          <div className="contact-email">
-            <a href={`mailto:${email}`}>
-              {email}
-              <Icon name="arrow" size={25} />
-            </a>
-            <CopyEmail />
-          </div>
-          <div className="contact-links">
-            <ExternalLink href="https://www.linkedin.com/in/ananaychaudhry/">
-              LinkedIn
-            </ExternalLink>
-            <ExternalLink href={github}>GitHub</ExternalLink>
-            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
-              Resume <Icon name="arrow" size={15} />
-            </a>
+          <SectionHeading
+            id="contact-title"
+            number={contributions.length ? "06" : "05"}
+            title="Get in touch"
+            description="For roles, projects, or a good technical conversation."
+          />
+          <div className="contact-grid">
+            <div className="contact-copy" data-reveal>
+              <p className="contact-title">
+                Have something
+                <br />
+                <em>in mind?</em>
+              </p>
+              <p>
+                I’m looking for AI engineering, backend, and automation roles.
+                If my work looks relevant to your team, I’d like to hear from
+                you.
+              </p>
+              <div className="contact-availability">
+                <span className="status-dot" />
+                <span>Open to full time roles & freelance work</span>
+              </div>
+              <SocialLinks />
+            </div>
+            <div data-reveal>
+              <ContactForm />
+            </div>
           </div>
         </section>
       </main>
-      <footer className="container site-footer">
-        <a href="#home" className="wordmark" aria-label="Back to top">
-          ac<span>.</span>
+      <footer className="shell site-footer">
+        <a href="#home" className="footer-name">
+          Ananay Chaudhry<span>AI · Backend · Automation</span>
         </a>
-        <p>
-          © {new Date().getFullYear()} Ananay Chaudhry
-          <span>Built with curiosity & a little help from AI.</span>
-        </p>
+        <span>© {new Date().getFullYear()} · Made on Linux.</span>
         <a href="#home" className="back-top">
-          BACK TO TOP <Icon name="down" size={14} />
+          Back to top <Icon name="down" size={14} />
         </a>
       </footer>
     </>

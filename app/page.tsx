@@ -1,562 +1,677 @@
-"use client"; // Do not remove this line! Required for animations and state.
+import Image from "next/image";
+import { Icon, type IconName } from "./components/icons";
+import {
+  CopyEmail,
+  GatewayPreview,
+  Navigation,
+  RevealObserver,
+} from "./components/interactive";
+import { NeuralOrb } from "./components/neural-orb";
+import aegisScreenshot from "../public/projects/aegis-gameplay.png";
 
-import Image from 'next/image';
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { TypeAnimation } from 'react-type-animation';
+const github = "https://github.com/ZelWolf";
+const email = "chaudhryananay@gmail.com";
+
+function ExternalLink({
+  href,
+  children,
+  className = "text-link",
+}: {
+  href: string;
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={className}
+    >
+      {children}
+      <Icon name="arrow" size={16} />
+    </a>
+  );
+}
+
+function SectionHeading({
+  id,
+  number,
+  eyebrow,
+  title,
+  children,
+}: {
+  id: string;
+  number: string;
+  eyebrow: string;
+  title: string;
+  children?: React.ReactNode;
+}) {
+  return (
+    <div className="section-heading" data-reveal>
+      <div>
+        <p className="eyebrow">
+          <span>{number} /</span> {eyebrow}
+        </p>
+        <h2 id={id}>{title}</h2>
+      </div>
+      {children}
+    </div>
+  );
+}
+
+function Tags({ items }: { items: string[] }) {
+  return (
+    <ul className="tags" aria-label="Technologies">
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+  );
+}
+
+const skills: { icon: IconName; title: string; items: string }[] = [
+  {
+    icon: "spark",
+    title: "AI & language models",
+    items:
+      "PyTorch · Transformers · LangChain · LangGraph · RAG · ChromaDB · Presidio",
+  },
+  {
+    icon: "code",
+    title: "Software & data",
+    items:
+      "Python · JavaScript · SQL · FastAPI · React · Next.js · Pandas · scikit-learn",
+  },
+  {
+    icon: "layers",
+    title: "Shipping & orchestration",
+    items: "Docker · Git · GitHub Actions · Linux · Azure · Apache Airflow",
+  },
+];
 
 export default function Home() {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText('chaudhryananay@gmail.com');
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000); // Reset button after 2 seconds
-  };
-
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  // Reusable animation configuration for sections
-  const fadeInUp = {
-    initial: { opacity: 0, y: 20 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: "-50px" },
-    transition: { duration: 0.5 }
-  };
-
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 relative overflow-hidden select-none">
-      
-      {/* --- HORIZONTAL FLOATING NAVIGATION BAR --- */}
-      <nav className="fixed z-50 pointer-events-none top-6 left-1/2 -translate-x-1/2 w-max transition-all duration-300">
-        <div className="pointer-events-auto flex items-center gap-1 sm:gap-2 px-4 py-2.5 rounded-full bg-slate-900/80 border border-slate-700/80 backdrop-blur-md shadow-2xl shadow-black/80 font-mono text-[10px] sm:text-xs">
-          <button onClick={() => scrollToSection('projects')} className="px-3 py-1.5 rounded-full text-slate-300 hover:text-blue-400 hover:bg-slate-800 transition-all">Projects</button>
-          <button onClick={() => scrollToSection('experience')} className="px-3 py-1.5 rounded-full text-slate-300 hover:text-blue-400 hover:bg-slate-800 transition-all">Experience</button>
-          <button onClick={() => scrollToSection('certs')} className="px-3 py-1.5 rounded-full text-slate-300 hover:text-blue-400 hover:bg-slate-800 transition-all hidden sm:block">Certifications</button>
-          <button onClick={() => scrollToSection('skills')} className="px-3 py-1.5 rounded-full text-slate-300 hover:text-blue-400 hover:bg-slate-800 transition-all hidden sm:block">Skills</button>
-          <div className="w-[1px] h-4 bg-slate-700 mx-1 sm:mx-0"></div>
-          <button onClick={() => scrollToSection('contact')} className="px-3 py-1.5 rounded-full text-blue-400 font-semibold hover:bg-blue-500/10 transition-all flex items-center justify-center gap-1.5">
-            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-            Contact
-          </button>
-        </div>
-      </nav>
-
-      {/* --- ENHANCED BACKGROUND ARCHITECTURE --- */}
-      {/* Subtle tech grid overlay */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none"></div>
-      
-      {/* Background Gradient Orbs for depth */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-1/3 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 left-1/3 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
-      
-      {/* Main Layout Container */}
-      <main className="relative max-w-3xl mx-auto px-6 py-28 sm:py-32 space-y-24">
-        
-        {/* --- HERO SECTION --- */}
-        <motion.section {...fadeInUp} className="space-y-8">
-          <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-blue-500/10 text-blue-300 border border-blue-500/30 shadow-sm shadow-blue-500/10">
-              <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
-              Available for AI & Systems Engineering Roles
-            </div>
-            
-            <div className="space-y-3">
-              <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-white drop-shadow-sm">
-                Ananay Chaudhry
-              </h1>
-              <div className="text-base sm:text-lg font-mono text-blue-400 tracking-tight flex flex-wrap items-center gap-x-2 gap-y-1">
-                <span>AI Infrastructure Engineer</span>
-                <span className="text-slate-600">•</span>
-                <span>MLOps</span>
-                <span className="text-slate-600">•</span>
-                <span>LLM Systems</span>
-                <span className="text-slate-600">•</span>
-                <span>Security</span>
-              </div>
-            </div>
-            
-            <p className="text-slate-300 max-w-xl leading-relaxed text-sm sm:text-base">
-              Building robust machine learning infrastructure, high-throughput pipeline architectures, and secure AI evaluation guardrails. Focused on reliability and defensive design.
+    <>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
+      <Navigation />
+      <RevealObserver />
+      <main id="main" className="container">
+        <section id="home" className="hero" aria-labelledby="hero-title">
+          <div className="hero-copy">
+            <a href="#contact" className="availability">
+              <span className="status-dot" /> OPEN TO JUNIOR AI ENGINEER ROLES
+              <Icon name="arrow" size={13} />
+            </a>
+            <p className="hero-intro">
+              Hi, I’m Ananay Chaudhry <span className="intro-line" />
             </p>
-            
-            {/* --- UPGRADED BUTTONS WITH ICONS --- */}
-            <div className="flex flex-wrap gap-4 pt-4 font-mono text-sm">
-              <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="px-5 py-2.5 rounded-lg bg-blue-600/10 border border-blue-500/40 text-blue-300 hover:bg-blue-500/20 hover:border-blue-400 hover:text-blue-200 hover:shadow-[0_0_20px_rgba(59,130,246,0.3)] transition-all font-medium flex items-center gap-2">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
-                Resume.pdf
+            <h1 id="hero-title">
+              Building AI.
+              <br />
+              <span>With intention.</span>
+            </h1>
+            <p className="hero-description">
+              An AI engineer with a builder’s curiosity. I turn ideas into
+              useful software, explore how models work, and care about the
+              details that make systems trustworthy.
+            </p>
+            <div className="hero-actions">
+              <a className="button button-primary" href="#projects">
+                Explore my work <Icon name="down" size={17} />
               </a>
-              <a href="https://github.com/ZelWolf" target="_blank" rel="noopener noreferrer" className="px-5 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 hover:bg-slate-800 hover:border-slate-500 hover:text-white transition-all font-medium flex items-center gap-2 shadow-sm">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.02c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                GitHub
+              <a
+                className="button button-secondary"
+                href="/resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View resume <Icon name="arrow" size={17} />
               </a>
-              <a href="https://linkedin.com/in/ananaychaudhry" target="_blank" rel="noopener noreferrer" className="px-5 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 hover:bg-slate-800 hover:border-slate-500 hover:text-white transition-all font-medium flex items-center gap-2 shadow-sm">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+            </div>
+            <div className="hero-socials">
+              <ExternalLink href={github}>GitHub</ExternalLink>
+              <ExternalLink href="https://www.linkedin.com/in/ananaychaudhry/">
                 LinkedIn
+              </ExternalLink>
+              <a href={`mailto:${email}`}>
+                Email <Icon name="arrow" size={13} />
               </a>
-              <button 
-                onClick={handleCopyEmail}
-                className="px-5 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 hover:bg-slate-800 hover:border-slate-500 hover:text-white transition-all font-medium flex items-center gap-2 shadow-sm"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
-                {copied ? "Copied!" : "Email"}
-              </button>
             </div>
           </div>
-        </motion.section>
+          <NeuralOrb />
+          <div className="hero-footnote">
+            <span>
+              AI ENGINEERING <span className="footnote-plus">+</span> SOFTWARE{" "}
+              <span className="footnote-plus">+</span> CURIOSITY
+            </span>
+            <a href="#projects">
+              SCROLL TO EXPLORE <Icon name="down" size={13} />
+            </a>
+          </div>
+        </section>
 
-        {/* --- INTERACTIVE TERMINAL SECTION --- */}
-        <motion.section {...fadeInUp} className="border border-slate-700/80 bg-slate-900/50 rounded-xl overflow-hidden backdrop-blur-md font-mono text-xs sm:text-sm shadow-2xl shadow-blue-950/20">
-          <div className="bg-slate-900 px-4 py-3 flex items-center justify-between border-b border-slate-800">
-            <div className="flex items-center gap-2">
-              <div className="w-3 h-3 rounded-full bg-red-500/80 border border-red-600/50"></div>
-              <div className="w-3 h-3 rounded-full bg-amber-500/80 border border-amber-600/50"></div>
-              <div className="w-3 h-3 rounded-full bg-emerald-500/80 border border-emerald-600/50"></div>
-              <span className="text-xs text-slate-400 ml-2 select-none font-medium">ananay@ZelWolf:~</span>
-            </div>
-            <span className="text-[10px] text-slate-500 bg-slate-950 px-2 py-0.5 rounded border border-slate-800">bash</span>
-          </div>
-          <div className="p-5 sm:p-6 space-y-5 leading-relaxed">
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-blue-400 font-bold">ananay@ZelWolf</span>
-                <span className="text-slate-500">:~#</span>
-                <TypeAnimation
-                  sequence={['whoami', 1000]}
-                  wrapper="span"
-                  cursor={true}
-                  className="text-slate-200"
-                />
-              </div>
-              <motion.p 
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 1.5, duration: 0.5 }}
-                className="text-slate-300 mt-1.5 pl-4 border-l border-slate-700"
-              >
-                AI Engineering specialist designing clean backend telemetry, operational MLOps pipelines, and secure model integrations.
-              </motion.p>
-            </div>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 2.5, duration: 0.5 }}
-            >
-              <div className="flex items-center gap-2">
-                <span className="text-blue-400 font-bold">ananay@cybertron</span>
-                <span className="text-slate-500">:~#</span>
-                <TypeAnimation
-                  sequence={['', 2500, 'cat infrastructure.json', 1000]}
-                  wrapper="span"
-                  cursor={true}
-                  className="text-slate-200"
-                />
-              </div>
-              <motion.pre 
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 4, duration: 0.5 }}
-                className="text-emerald-300/90 mt-2 overflow-x-auto text-xs bg-slate-950/80 p-4 rounded-lg border border-slate-800 leading-5 font-mono"
-              >
-{`{
-  "focus_vectors": ["LLM Guardrails", "PII Redaction Engines", "Data Ingestion Automation"],
-  "design_motto": "Build defensively. Isolate failures. Log metrics.",
-  "availability": "Graduating 2026 // Targeting Global Engineering Roles"
-}`}
-              </motion.pre>
-            </motion.div>
-          </div>
-        </motion.section>
-
-        {/* --- CORE PRODUCTION PROJECTS --- */}
-        <motion.section id="projects" {...fadeInUp} className="space-y-6 pt-12">
-          <h2 className="text-lg font-semibold tracking-tight flex items-center gap-2 text-slate-100">
-            <span className="text-blue-500 font-mono text-base">&gt;</span> Engineering Repositories
-          </h2>
-          
-          <div className="grid gap-6">
-            
-            {/* Project 1: Financial Copilot */}
-            <div className="p-6 rounded-xl border border-slate-800 bg-slate-900/40 hover:border-slate-700 hover:bg-slate-900/60 hover:-translate-y-1 transition-all duration-300 group relative shadow-md hover:shadow-xl hover:shadow-blue-950/20">
-              <div className="flex justify-between items-start gap-4">
-                <div className="space-y-1">
-                  <h3 className="text-base font-semibold text-slate-100 group-hover:text-blue-400 transition-colors">
-                    Financial Insights Copilot
-                  </h3>
-                  <p className="text-xs font-mono text-slate-400">An AI-Powered 10-K Analyzer Microservice</p>
-                </div>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-300 border border-blue-500/30 tracking-wide uppercase whitespace-nowrap">
-                  RAG Architecture
+        <section
+          id="projects"
+          className="section projects-section"
+          aria-labelledby="projects-title"
+        >
+          <SectionHeading
+            id="projects-title"
+            number="01"
+            eyebrow="SELECTED WORK"
+            title="From curiosity to code."
+          >
+            <p>
+              A few things I’ve built.
+              <br />
+              Each one taught me something new.
+            </p>
+          </SectionHeading>
+          <article className="featured-project" data-reveal>
+            <div className="featured-content">
+              <div className="project-topline">
+                <span className="featured-label">
+                  <Icon name="spark" size={13} /> FLAGSHIP PROJECT
                 </span>
+                <span className="project-index">01 / 04</span>
               </div>
-              <p className="text-sm text-slate-300 mt-4 leading-relaxed">
-                Built an end-to-end intelligent extraction engine designed to digest unstructured SEC 10-K filings. Leveraged LangChain layers linked with a custom FAISS context retrieval pipeline to answer natural-language commands backed up by explicit source-citations and z-score anomaly filters.
-              </p>
-
-              {/* Custom Embedded Architecture Diagram */}
-              <div className="mt-5 p-3 bg-slate-950/80 rounded-lg border border-slate-800 font-mono text-slate-400 overflow-x-auto scrollbar-none">
-                <div className="flex items-center space-x-1.5 min-w-[620px] justify-between text-center text-[11px] tracking-tight">
-                  <span className="flex items-center justify-center px-2.5 h-8 bg-slate-900 border border-slate-700 rounded text-slate-300 whitespace-nowrap">SEC Filing</span>
-                  <span className="text-slate-600 font-sans select-none">→</span>
-                  <span className="flex items-center justify-center px-2.5 h-8 bg-slate-900 border border-slate-700 rounded text-slate-300 whitespace-nowrap">Parser</span>
-                  <span className="text-slate-600 font-sans select-none">→</span>
-                  <span className="flex items-center justify-center px-2.5 h-8 bg-slate-900 border border-slate-700 rounded text-slate-300 whitespace-nowrap">Embeddings</span>
-                  <span className="text-slate-600 font-sans select-none">→</span>
-                  <span className="flex items-center justify-center px-3 h-8 bg-blue-500/10 border border-blue-500/40 rounded text-blue-300 font-semibold whitespace-nowrap shadow-sm shadow-blue-500/10">FAISS DB</span>
-                  <span className="text-slate-600 font-sans select-none">→</span>
-                  <span className="flex items-center justify-center px-2.5 h-8 bg-slate-900 border border-slate-700 rounded text-slate-300 whitespace-nowrap">LangChain</span>
-                  <span className="text-slate-600 font-sans select-none">→</span>
-                  <span className="flex items-center justify-center px-3 h-8 bg-blue-500/10 border border-blue-500/40 rounded text-blue-300 font-semibold whitespace-nowrap shadow-sm shadow-blue-500/10">Citation Layer</span>
-                </div>
-              </div>
-
-              <div className="mt-4 flex flex-wrap gap-2 text-[11px] font-mono text-slate-400">
-                <span className="bg-slate-950 px-2 py-0.5 rounded border border-slate-800 text-slate-300 hover:text-blue-300 transition-colors">FAISS</span>
-                <span className="bg-slate-950 px-2 py-0.5 rounded border border-slate-800 text-slate-300 hover:text-blue-300 transition-colors">LangChain</span>
-                <span className="bg-slate-950 px-2 py-0.5 rounded border border-slate-800 text-slate-300 hover:text-blue-300 transition-colors">FastAPI</span>
-                <span className="bg-slate-950 px-2 py-0.5 rounded border border-slate-800 text-slate-300 hover:text-blue-300 transition-colors">Docker</span>
-              </div>
-            </div>
-
-            {/* Project 2: MLOps Pipeline */}
-            <div className="p-6 rounded-xl border border-slate-800 bg-slate-900/40 hover:border-slate-700 hover:bg-slate-900/60 hover:-translate-y-1 transition-all duration-300 group relative shadow-md hover:shadow-xl hover:shadow-blue-950/20">
-              <div className="flex justify-between items-start gap-4">
-                <div className="space-y-1">
-                  <h3 className="text-base font-semibold text-slate-100 group-hover:text-blue-400 transition-colors">
-                    Automated Demand Forecasting Pipeline
-                  </h3>
-                  <p className="text-xs font-mono text-slate-400">Continuous Integration & Lineage Production MLOps Engine</p>
-                </div>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-500/10 text-purple-300 border border-purple-500/30 tracking-wide uppercase whitespace-nowrap">
-                  Production MLOps
+              <div className="featured-title">
+                <span className="project-symbol">
+                  <Icon name="shield" size={27} />
                 </span>
+                <h3>
+                  Sentinel<span>AI Trust Gateway</span>
+                </h3>
               </div>
-              <p className="text-sm text-slate-300 mt-4 leading-relaxed">
-                Architected an end-to-end self-correcting MLOps pipeline automating retraining and model registration triggers via GitHub Actions. Tracks full experimental lineage using DVC and MLflow, serving production-grade containerized XGBoost microservices monitored continuously by Evidently AI for data and concept drift telemetry.
+              <p className="featured-description">
+                A security checkpoint between an application and its LLM.
+                Inspects requests, redacts personal data, and evaluates policy
+                violations before they reach the model.
               </p>
-
-              {/* Custom Embedded MLOps Architecture Diagram */}
-              <div className="mt-5 p-3 bg-slate-950/80 rounded-lg border border-slate-800 font-mono text-slate-400 overflow-x-auto scrollbar-none">
-                <div className="flex items-center space-x-1.5 min-w-[620px] justify-between text-center text-[11px] tracking-tight">
-                  <span className="flex items-center justify-center px-2.5 h-8 bg-slate-900 border border-slate-700 rounded text-slate-300 whitespace-nowrap">Data Ingestion</span>
-                  <span className="text-slate-600 font-sans select-none">→</span>
-                  <span className="flex items-center justify-center px-3 h-8 bg-purple-500/10 border border-purple-500/40 rounded text-purple-300 font-semibold whitespace-nowrap shadow-sm shadow-purple-500/10">DVC Lineage</span>
-                  <span className="text-slate-600 font-sans select-none">→</span>
-                  <span className="flex items-center justify-center px-2.5 h-8 bg-slate-900 border border-slate-700 rounded text-slate-300 whitespace-nowrap">GitHub Actions</span>
-                  <span className="text-slate-600 font-sans select-none">→</span>
-                  <span className="flex items-center justify-center px-2.5 h-8 bg-slate-900 border border-slate-700 rounded text-slate-300 whitespace-nowrap">MLflow Tracking</span>
-                  <span className="text-slate-600 font-sans select-none">→</span>
-                  <span className="flex items-center justify-center px-2.5 h-8 bg-slate-900 border border-slate-700 rounded text-slate-300 whitespace-nowrap">Docker API</span>
-                  <span className="text-slate-600 font-sans select-none">→</span>
-                  <span className="flex items-center justify-center px-3 h-8 bg-purple-500/10 border border-purple-500/40 rounded text-purple-300 font-semibold whitespace-nowrap shadow-sm shadow-purple-500/10">EvidentlyAI Drift</span>
-                </div>
-              </div>
-
-              <div className="mt-4 flex flex-wrap gap-2 text-[11px] font-mono text-slate-400">
-                <span className="bg-slate-950 px-2 py-0.5 rounded border border-slate-800 text-slate-300 hover:text-blue-300 transition-colors">MLflow</span>
-                <span className="bg-slate-950 px-2 py-0.5 rounded border border-slate-800 text-slate-300 hover:text-blue-300 transition-colors">DVC</span>
-                <span className="bg-slate-950 px-2 py-0.5 rounded border border-slate-800 text-slate-300 hover:text-blue-300 transition-colors">EvidentlyAI</span>
-                <span className="bg-slate-950 px-2 py-0.5 rounded border border-slate-800 text-slate-300 hover:text-blue-300 transition-colors">GitHub Actions</span>
-              </div>
-            </div>
-
-            {/* Project 3: DataShield */}
-            <div className="p-6 rounded-xl border border-slate-800 bg-slate-900/40 hover:border-slate-700 hover:bg-slate-900/60 hover:-translate-y-1 transition-all duration-300 group relative shadow-md hover:shadow-xl hover:shadow-blue-950/20">
-              <div className="flex justify-between items-start gap-4">
-                <div className="space-y-1">
-                  <h3 className="text-base font-semibold text-slate-100 group-hover:text-blue-400 transition-colors">
-                    DataShield
-                  </h3>
-                  <p className="text-xs font-mono text-slate-400">Automated Sensitive Data Redaction Pipeline</p>
-                </div>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 tracking-wide uppercase whitespace-nowrap">
-                  Security
-                </span>
-              </div>
-              <p className="text-sm text-slate-300 mt-4 leading-relaxed">
-                Designed an automated high-throughput privacy processing framework to intercept unstructured context payloads, programmatically stripping/masking PII configurations to safeguard backend training contexts against implicit data leakage vectors.
-              </p>
-
-              {/* Custom Embedded Security Architecture Diagram */}
-              <div className="mt-5 p-3 bg-slate-950/80 rounded-lg border border-slate-800 font-mono text-slate-400 overflow-x-auto scrollbar-none">
-                <div className="flex items-center space-x-1.5 min-w-[620px] justify-between text-center text-[11px] tracking-tight">
-                  <span className="flex items-center justify-center px-2.5 h-8 bg-slate-900 border border-slate-700 rounded text-slate-300 whitespace-nowrap">Context Payload</span>
-                  <span className="text-slate-600 font-sans select-none">→</span>
-                  <span className="flex items-center justify-center px-2.5 h-8 bg-slate-900 border border-slate-700 rounded text-slate-300 whitespace-nowrap">Regex Pipeline</span>
-                  <span className="text-slate-600 font-sans select-none">→</span>
-                  <span className="flex items-center justify-center px-3 h-8 bg-emerald-500/10 border border-emerald-500/40 rounded text-emerald-300 font-semibold whitespace-nowrap shadow-sm shadow-emerald-500/10">Redaction Engine</span>
-                  <span className="text-slate-600 font-sans select-none">→</span>
-                  <span className="flex items-center justify-center px-2.5 h-8 bg-slate-900 border border-slate-700 rounded text-slate-300 whitespace-nowrap">Masking Layer</span>
-                  <span className="text-slate-600 font-sans select-none">→</span>
-                  <span className="flex items-center justify-center px-3 h-8 bg-emerald-500/10 border border-emerald-500/40 rounded text-emerald-300 font-semibold whitespace-nowrap shadow-sm shadow-emerald-500/10">Secure Payload</span>
-                </div>
-              </div>
-
-              <div className="mt-4 flex flex-wrap gap-2 text-[11px] font-mono text-slate-400">
-                <span className="bg-slate-950 px-2 py-0.5 rounded border border-slate-800 text-slate-300 hover:text-blue-300 transition-colors">Python</span>
-                <span className="bg-slate-950 px-2 py-0.5 rounded border border-slate-800 text-slate-300 hover:text-blue-300 transition-colors">RegexPipeline</span>
-                <span className="bg-slate-950 px-2 py-0.5 rounded border border-slate-800 text-slate-300 hover:text-blue-300 transition-colors">SecurityAutomation</span>
-              </div>
-            </div>
-
-          </div>
-        </motion.section>
-
-        {/* --- WORK EXPERIENCE SECTION --- */}
-        <motion.section id="experience" {...fadeInUp} className="space-y-6 pt-12">
-          <h2 className="text-lg font-semibold tracking-tight flex items-center gap-2 text-slate-100">
-            <span className="text-blue-500 font-mono text-base">&gt;</span> Industry Deployments
-          </h2>
-          
-          <div className="relative border-l border-slate-700 pl-6 ml-2 space-y-8">
-            {/* Pratinik Infotech */}
-            <div className="relative group">
-              <div className="absolute -left-[31px] top-1.5 w-2 h-2 rounded-full bg-slate-800 border border-slate-600 group-hover:bg-blue-400 group-hover:border-blue-500/50 transition-all duration-300" />
-              
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                <div>
-                  <h3 className="text-base font-semibold text-slate-100 group-hover:text-blue-400 transition-colors">
-                    Pratinik Infotech
-                  </h3>
-                  <p className="text-xs font-mono text-blue-400">ML Engineer (Summer Intern) — Remote</p>
-                </div>
-                <span className="text-[11px] font-mono text-slate-400">June 2025 — Aug 2025</span>
-              </div>
-              
-              <ul className="text-sm text-slate-300 mt-3 list-none space-y-2">
-                <li className="flex items-start gap-2">
-                  <span className="text-slate-500 font-mono select-none mt-0.5">▪</span>
-                  <span>Developed an end-to-end NLP routing engine to dynamically cluster 78,312 unlabeled enterprise system tickets into 5 functional core routing metrics.</span>
+              <ul className="feature-list">
+                <li>
+                  <Icon name="check" size={14} /> Fast, deterministic PII and
+                  secret detection
                 </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-slate-500 font-mono select-none mt-0.5">▪</span>
-                  <span>Engineered noise reduction logic extracting distinct POS structural tokens using NMF and TF-IDF matrix variations, manufacturing high-quality labeled sets from scratch.</span>
+                <li>
+                  <Icon name="check" size={14} /> Context-aware policy checks
+                  with LangGraph & RAG
                 </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-slate-500 font-mono select-none mt-0.5">▪</span>
-                  <span>Optimized classification targets via XGBoost, securing a 0.91 F1-score with execution times scaling cleanly down to ~6.5ms inference latency.</span>
+                <li>
+                  <Icon name="check" size={14} /> Audit logs and a Streamlit
+                  monitoring dashboard
                 </li>
               </ul>
-              
-              <div className="mt-4 flex flex-wrap gap-2 text-[11px] font-mono text-slate-400">
-                <span className="bg-slate-900 px-2 py-0.5 rounded border border-slate-800 text-slate-300 cursor-default">XGBoost</span>
-                <span className="bg-slate-900 px-2 py-0.5 rounded border border-slate-800 text-slate-300 cursor-default">NLP Pipelines</span>
-                <span className="bg-slate-900 px-2 py-0.5 rounded border border-slate-800 text-slate-300 cursor-default">NMF Tokenization</span>
-                <span className="bg-slate-900 px-2 py-0.5 rounded border border-slate-800 text-slate-300 cursor-default">Feature Engineering</span>
+              <div className="project-metrics">
+                <div>
+                  <strong>150</strong>
+                  <span>evaluation cases</span>
+                </div>
+                <div>
+                  <strong>
+                    96.7<span>%</span>
+                  </strong>
+                  <span>decision accuracy</span>
+                </div>
+                <div>
+                  <strong>
+                    17.9<span>ms</span>
+                  </strong>
+                  <span>avg. layer 1 latency</span>
+                </div>
               </div>
+              <p className="metric-note">
+                Project evaluation results; not a production benchmark.
+              </p>
+              <Tags
+                items={["Python", "FastAPI", "LangGraph", "ChromaDB", "Docker"]}
+              />
+              <ExternalLink
+                href={`${github}/ai-trust-gateway`}
+                className="text-link featured-link"
+              >
+                Explore the repository
+              </ExternalLink>
             </div>
+            <div className="featured-visual">
+              <GatewayPreview />
+            </div>
+          </article>
+
+          <div className="project-grid">
+            <article className="project-card" data-reveal>
+              <a
+                className="project-visual sentiment-visual"
+                href={`${github}/movie_sentiment_analysis`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View SentimentScope on GitHub"
+              >
+                <div className="sentiment-window">
+                  <div className="mini-window-header">
+                    <span className="tiny-dot" /> SENTIMENTSCOPE
+                    <span>IMDB / EVALUATION</span>
+                  </div>
+                  <div className="sentiment-score">
+                    <strong>
+                      75.9<span>%</span>
+                    </strong>
+                    <span>
+                      test accuracy
+                      <br />
+                      <span className="muted">25,000 movie reviews</span>
+                    </span>
+                  </div>
+                  <div className="accuracy-chart" aria-hidden="true">
+                    <div>
+                      <span style={{ height: "49%" }} />
+                      <small>Epoch 1</small>
+                    </div>
+                    <div>
+                      <span style={{ height: "68%" }} />
+                      <small>Epoch 2</small>
+                    </div>
+                    <div>
+                      <span style={{ height: "85%" }} />
+                      <small>Epoch 3</small>
+                    </div>
+                  </div>
+                </div>
+                <span className="visual-arrow">
+                  <Icon name="arrow" />
+                </span>
+              </a>
+              <div className="project-card-content">
+                <p className="project-category">
+                  MACHINE LEARNING <span>02 / 04</span>
+                </p>
+                <h3>SentimentScope</h3>
+                <p>
+                  A small Transformer, built and trained from scratch in PyTorch
+                  to classify movie reviews. No pretrained model weights.
+                </p>
+                <Tags items={["PyTorch", "Transformers", "NLP"]} />
+                <ExternalLink href={`${github}/movie_sentiment_analysis`}>
+                  View project
+                </ExternalLink>
+              </div>
+            </article>
+            <article className="project-card" data-reveal>
+              <a
+                className="project-visual aegis-visual"
+                href={`${github}/aegis-neural-defense`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View Aegis Neural Defense game on GitHub"
+              >
+                <Image
+                  src={aegisScreenshot}
+                  alt="Aegis tower defense gameplay with a circuit battlefield and defense nodes"
+                  sizes="(max-width: 650px) 90vw, (max-width: 1000px) 45vw, 360px"
+                  placeholder="blur"
+                />
+                <span className="game-label">
+                  <span className="tiny-dot" /> BUILT FOR FUN
+                </span>
+                <span className="visual-arrow">
+                  <Icon name="arrow" />
+                </span>
+              </a>
+              <div className="project-card-content">
+                <p className="project-category">
+                  CREATIVE CODING <span>03 / 04</span>
+                </p>
+                <h3>Aegis: Neural Defense</h3>
+                <p>
+                  Security concepts meet tower defense. A browser game with a
+                  Canvas battlefield, upgradeable defenses, and procedural
+                  audio.
+                </p>
+                <Tags items={["React", "TypeScript", "Canvas"]} />
+                <ExternalLink href={`${github}/aegis-neural-defense`}>
+                  Explore the game
+                </ExternalLink>
+              </div>
+            </article>
+            <article className="project-card" data-reveal>
+              <a
+                className="project-visual utility-visual"
+                href="https://zelwolf.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit ZelWolf utility site"
+              >
+                <div className="utility-window">
+                  <div className="utility-brand">
+                    ZelWolf<span>.</span>
+                    <span>SMALL TOOLS. LESS FRICTION.</span>
+                  </div>
+                  <div className="utility-tools">
+                    <div>
+                      <Icon name="file" size={23} />
+                      <span>File tools</span>
+                    </div>
+                    <div>
+                      <Icon name="code" size={23} />
+                      <span>Dev tools</span>
+                    </div>
+                    <div>
+                      <Icon name="layers" size={23} />
+                      <span>Goal tracker</span>
+                    </div>
+                  </div>
+                  <div className="utility-bottom">
+                    <span className="tiny-dot" /> LOCAL BY DEFAULT{" "}
+                    <span>↗</span>
+                  </div>
+                </div>
+                <span className="visual-arrow">
+                  <Icon name="arrow" />
+                </span>
+              </a>
+              <div className="project-card-content">
+                <p className="project-category">
+                  INDEPENDENT BUILDING <span>04 / 04</span>
+                </p>
+                <h3>The ZelWolf toolkit</h3>
+                <p>
+                  My corner of the web for practical tools: file conversion,
+                  developer utilities, and a goal tracker. Simple, private, and
+                  free to use.
+                </p>
+                <Tags items={["Web tools", "Privacy", "Side projects"]} />
+                <ExternalLink href="https://zelwolf.com">
+                  Visit zelwolf.com
+                </ExternalLink>
+              </div>
+            </article>
           </div>
-        </motion.section>
-
-        {/* --- CERTIFICATIONS SECTION --- */}
-        <motion.section id="certs" {...fadeInUp} className="space-y-6 pt-12">
-          <h2 className="text-lg font-semibold tracking-tight flex items-center gap-2 text-slate-100">
-            <span className="text-blue-500 font-mono text-base">&gt;</span> Verified Certifications
-          </h2>
-          
-          <div className="grid gap-3 font-mono text-xs sm:text-sm">
-            
-            {/* Cert 1: Google Gemini */}
-            <div className="p-4 rounded-xl border border-slate-800 bg-slate-900/40 flex items-center gap-4 hover:border-slate-700 transition-colors group shadow-sm">
-              <div className="flex items-center justify-center p-1.5 rounded-lg bg-slate-900 border border-slate-800 w-16 h-16 group-hover:border-blue-500/30 transition-colors shrink-0 overflow-hidden">
-                <Image 
-                  src="/google-associate.png" 
-                  alt="Google Gemini Specialist" 
-                  width={64}
-                  height={64}
-                  className="w-full h-full object-contain filter drop-shadow-[0_0_4px_rgba(59,130,246,0.15)] group-hover:drop-shadow-[0_0_6px_rgba(59,130,246,0.3)] transition-all duration-300"
-                />
-              </div>
-              <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span className="font-semibold text-slate-100 text-sm">Gemini Enterprise Agent Development</span>
-                  <span className="text-[10px] uppercase tracking-wide bg-blue-500/10 text-blue-300 px-2 py-0.5 rounded border border-blue-500/30 font-bold">Certified Partner Specialist</span>
-                </div>
-                <p className="text-xs text-slate-400 leading-relaxed font-sans">
-                  Issued by Google Cloud
-                </p>
-              </div>
-            </div>
-
-            {/* Cert 2: Azure AI Apps */}
-            <div className="p-4 rounded-xl border border-slate-800 bg-slate-900/40 flex items-center gap-4 hover:border-slate-700 transition-colors group shadow-sm">
-              <div className="flex items-center justify-center p-1.5 rounded-lg bg-slate-900 border border-slate-800 w-16 h-16 group-hover:border-cyan-500/30 transition-colors shrink-0 overflow-hidden">
-                <Image 
-                  src="/microsoft-associate.png" 
-                  alt="Microsoft Certified Associate" 
-                  width={64}
-                  height={64}
-                  className="w-full h-full object-contain filter drop-shadow-[0_0_4px_rgba(6,182,212,0.15)] group-hover:drop-shadow-[0_0_6px_rgba(6,182,212,0.3)] transition-all duration-300"
-                />
-              </div>
-              <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span className="font-semibold text-slate-100 text-sm">Microsoft Certified: Azure AI Apps and Agents Developer Associate</span>
-                  <span className="text-[10px] uppercase tracking-wide bg-blue-500/10 text-blue-300 px-2 py-0.5 rounded border border-blue-500/30 font-bold">AI-103</span>
-                </div>
-                <p className="text-xs text-slate-400 leading-relaxed font-sans">
-                  Issued by Microsoft
-                </p>
-              </div>
-            </div>
-
-            {/* Cert 3: Azure AI Cloud */}
-            <div className="p-4 rounded-xl border border-slate-800 bg-slate-900/40 flex items-center gap-4 hover:border-slate-700 transition-colors group shadow-sm">
-              <div className="flex items-center justify-center p-1.5 rounded-lg bg-slate-900 border border-slate-800 w-16 h-16 group-hover:border-cyan-500/30 transition-colors shrink-0 overflow-hidden">
-                <Image 
-                  src="/microsoft-associate.png" 
-                  alt="Microsoft Certified Associate" 
-                  width={64}
-                  height={64}
-                  className="w-full h-full object-contain filter drop-shadow-[0_0_4px_rgba(6,182,212,0.15)] group-hover:drop-shadow-[0_0_6px_rgba(6,182,212,0.3)] transition-all duration-300"
-                />
-              </div>
-              <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span className="font-semibold text-slate-100 text-sm">Microsoft Certified: Azure AI Cloud Developer Associate</span>
-                  <span className="text-[10px] uppercase tracking-wide bg-blue-500/10 text-blue-300 px-2 py-0.5 rounded border border-blue-500/30 font-bold">AI-200</span>
-                </div>
-                <p className="text-xs text-slate-400 leading-relaxed font-sans">
-                  Issued by Microsoft  
-                </p>
-              </div>
-            </div>
-
-            {/* Cert 4: LLM Security Professional */}
-            <div className="p-4 rounded-xl border border-slate-800 bg-slate-900/40 flex items-center gap-4 hover:border-slate-700 transition-colors group shadow-sm">
-              <div className="flex items-center justify-center p-1.5 rounded-lg bg-slate-900 border border-slate-800 w-16 h-16 group-hover:border-red-500/30 transition-colors shrink-0 overflow-hidden">
-                <Image 
-                  src="/cllmsp-associate.png" 
-                  alt="Certified LLM Security Professional" 
-                  width={64}
-                  height={64}
-                  className="w-full h-full object-contain filter drop-shadow-[0_0_4px_rgba(239,68,68,0.15)] group-hover:drop-shadow-[0_0_6px_rgba(239,68,68,0.3)] transition-all duration-300"
-                />
-              </div>
-              <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span className="font-semibold text-slate-100 text-sm">Certified LLM Security Professional</span>
-                  <span className="text-[10px] uppercase tracking-wide bg-red-500/10 text-red-400 px-2 py-0.5 rounded border border-red-500/30 font-bold">Red Team Leaders</span>
-                </div>
-                <p className="text-xs text-slate-400 leading-relaxed font-sans">
-                  Issued by Red Team Leaders  
-                </p>
-              </div>
-            </div>
-
-            {/* Cert 5: Hugging Face Deep RL */}
-            <div className="p-4 rounded-xl border border-slate-800 bg-slate-900/40 flex items-center gap-4 hover:border-slate-700 transition-colors group shadow-sm">
-              <div className="flex items-center justify-center p-1.5 rounded-lg bg-slate-900 border border-slate-800 w-16 h-16 group-hover:border-amber-500/30 transition-colors shrink-0 overflow-hidden">
-                <Image 
-                  src="/hugging-face-associate.png" 
-                  alt="Hugging Face Deep RL Certification" 
-                  width={64}
-                  height={64}
-                  className="w-full h-full object-contain filter drop-shadow-[0_0_4px_rgba(245,158,11,0.15)] group-hover:drop-shadow-[0_0_6px_rgba(245,158,11,0.3)] transition-all duration-300"
-                />
-              </div>
-              <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span className="font-semibold text-slate-100 text-sm">Deep RL Certification</span>
-                  <span className="text-[10px] uppercase tracking-wide bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded border border-amber-500/30 font-bold">Hugging Face</span>
-                </div>
-                <p className="text-xs text-slate-400 leading-relaxed font-sans">
-                  Issued by Hugging Face  
-                </p>
-              </div>
-            </div>
-
-            {/* Cert 6: Airflow */}
-            <div className="p-4 rounded-xl border border-slate-800 bg-slate-900/40 flex items-center gap-4 hover:border-slate-700 transition-colors group shadow-sm">
-              <div className="flex items-center justify-center p-1.5 rounded-lg bg-slate-900 border border-slate-800 w-16 h-16 group-hover:border-amber-500/30 transition-colors shrink-0 overflow-hidden">
-                <Image 
-                  src="/apache-airflow.jpg" 
-                  alt="Apache Airflow Certification" 
-                  width={64}
-                  height={64}
-                  className="w-full h-full object-contain filter drop-shadow-[0_0_4px_rgba(245,158,11,0.15)] group-hover:drop-shadow-[0_0_6px_rgba(245,158,11,0.3)] transition-all duration-300"
-                />
-              </div>
-              <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span className="font-semibold text-slate-100 text-sm">Apache Airflow Certification</span>
-                  <span className="text-[10px] uppercase tracking-wide bg-purple-500/10 text-purple-400 px-2 py-0.5 rounded border border-purple-500/30 font-bold">Astronomer</span>
-                </div>
-                <p className="text-xs text-slate-400 leading-relaxed font-sans">
-                  Issued by Astronomer 
-                </p>
-              </div>
-            </div>
-
+          <div className="projects-end" data-reveal>
+            <span>More experiments, notebooks, and work in progress.</span>
+            <ExternalLink href={github}>Find me on GitHub</ExternalLink>
           </div>
-        </motion.section>
+        </section>
 
-        {/* --- TECHNICAL SKILLS --- */}
-        <motion.section id="skills" {...fadeInUp} className="space-y-6 pt-12">
-          <h2 className="text-lg font-semibold tracking-tight flex items-center gap-2 text-slate-100">
-            <span className="text-blue-500 font-mono text-base">&gt;</span> Technical Skills
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm font-mono">
-            {/* Languages */}
-            <div className="p-5 rounded-xl border border-slate-800 bg-slate-900/40 space-y-3 hover:border-slate-700 transition-colors duration-300 shadow-sm">
-              <div className="text-blue-400 font-semibold tracking-wider uppercase text-[11px]">Languages</div>
-              <div className="text-slate-300 leading-relaxed">
-                Python, SQL, Bash
-              </div>
-            </div>
-            {/* Machine Learning */}
-            <div className="p-5 rounded-xl border border-slate-800 bg-slate-900/40 space-y-3 hover:border-slate-700 transition-colors duration-300 shadow-sm">
-              <div className="text-emerald-400 font-semibold tracking-wider uppercase text-[11px]">Machine Learning</div>
-              <div className="text-slate-300 leading-relaxed">
-                PyTorch, TensorFlow, Scikit-Learn, Pandas, NumPy
-              </div>
-            </div>
-            {/* Frameworks & Libraries */}
-            <div className="p-5 rounded-xl border border-slate-800 bg-slate-900/40 space-y-3 hover:border-slate-700 transition-colors duration-300 shadow-sm">
-              <div className="text-purple-400 font-semibold tracking-wider uppercase text-[11px]">Frameworks & Libraries</div>
-              <div className="text-slate-300 leading-relaxed">
-                LangChain, LlamaIndex, FastAPI, FAISS, ChromaDB
-              </div>
-            </div>
-            {/* Cloud & MLOps */}
-            <div className="p-5 rounded-xl border border-slate-800 bg-slate-900/40 space-y-3 hover:border-slate-700 transition-colors duration-300 shadow-sm">
-              <div className="text-amber-400 font-semibold tracking-wider uppercase text-[11px]">Cloud & MLOps</div>
-              <div className="text-slate-300 leading-relaxed">
-                AWS (SageMaker, Bedrock), Azure ML Studio, Docker, Kubernetes, MLflow, DVC, Airflow, GitHub Actions
-              </div>
-            </div>
-          </div>
-        </motion.section>
-
-        {/* --- GET IN TOUCH SECTION --- */}
-        <motion.section id="contact" {...fadeInUp} className="pt-24 border-t border-slate-800 text-center space-y-6">
-          <div className="space-y-3">
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">Let's Build Something.</h2>
-            <p className="text-slate-400 text-sm max-w-md mx-auto leading-relaxed">
-              Currently open for AI Engineering, MLOps, and Infrastructure roles. If you're looking for someone to scale your backend or secure your LLMs, my inbox is open.
-            </p>
-          </div>
-          <a 
-            href="mailto:chaudhryananay@gmail.com" 
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white transition-all font-medium shadow-[0_0_20px_rgba(37,99,235,0.2)] hover:shadow-[0_0_25px_rgba(37,99,235,0.4)]"
+        <section
+          id="experience"
+          className="section experience-section"
+          aria-labelledby="experience-title"
+        >
+          <SectionHeading
+            id="experience-title"
+            number="02"
+            eyebrow="EXPERIENCE"
+            title="Learning by doing."
           >
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
-            Say Hello
-          </a>
-        </motion.section>
+            <a
+              href="/resume.pdf"
+              className="text-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Full resume <Icon name="arrow" size={16} />
+            </a>
+          </SectionHeading>
+          <div className="experience-list">
+            <article className="experience-item" data-reveal>
+              <div className="experience-meta">
+                <span className="experience-date">OCT — NOV 2026</span>
+                <span className="experience-type">Freelance · Remote, UK</span>
+              </div>
+              <div className="experience-body">
+                <div className="experience-title">
+                  <h3>Software Engineer</h3>
+                  <span>Dream Property Guru Limited</span>
+                </div>
+                <p>
+                  Helped modernize a WordPress property platform with Next.js,
+                  React, and a Laravel backend. Owned features from API
+                  integration to deployment, using AI coding tools with manual
+                  code review.
+                </p>
+                <ul>
+                  <li>
+                    Shipped radius search, property filters, HubSpot
+                    integration, and technical SEO.
+                  </li>
+                  <li>
+                    Reduced featured-property load time from 8.35s to 4.2s in
+                    development benchmarks through caching and request
+                    optimization.
+                  </li>
+                </ul>
+                <Tags
+                  items={[
+                    "Next.js",
+                    "React",
+                    "REST APIs",
+                    "AI-assisted development",
+                  ]}
+                />
+              </div>
+            </article>
+            <article className="experience-item" data-reveal>
+              <div className="experience-meta">
+                <span className="experience-date">JUN — AUG 2025</span>
+                <span className="experience-type">
+                  Internship · Remote, India
+                </span>
+              </div>
+              <div className="experience-body">
+                <div className="experience-title">
+                  <h3>Machine Learning Intern</h3>
+                  <span>Pratinik Infotech</span>
+                </div>
+                <p>
+                  Built an NLP pipeline to organize 78,312 unlabeled support
+                  tickets into five categories for automated routing.
+                </p>
+                <ul>
+                  <li>
+                    Combined TF-IDF, NMF, and part-of-speech tagging to create
+                    training labels.
+                  </li>
+                  <li>
+                    Trained an XGBoost classifier with a 0.91 F1-score and 6.5
+                    ms inference latency in project evaluation.
+                  </li>
+                </ul>
+                <Tags items={["Python", "NLP", "scikit-learn", "XGBoost"]} />
+              </div>
+            </article>
+          </div>
+        </section>
 
-        {/* --- FOOTER --- */}
-        <footer className="pt-8 text-center text-xs font-mono text-slate-500">
-          <p>© {new Date().getFullYear()} // Engineered using Next.js , Tailwind CSS & AI with ❤️</p>
-        </footer>
+        <section
+          id="about"
+          className="section about-section"
+          aria-labelledby="about-title"
+        >
+          <SectionHeading
+            id="about-title"
+            number="03"
+            eyebrow="A LITTLE ABOUT ME"
+            title="Engineer. Learner. Builder."
+          />
+          <div className="about-grid">
+            <div className="about-copy" data-reveal>
+              <p className="about-lead">
+                I like understanding how things work.
+                <br />
+                <span>Then building something with it.</span>
+              </p>
+              <p>
+                I’m an Electronics and Communication Engineering graduate from
+                JIIT, Noida, working toward my first full-time AI engineering
+                role.
+              </p>
+              <p>
+                My projects move between language models, backend systems, and
+                the occasional game. I learn best by building, testing my
+                assumptions, and making the next version a little better.
+              </p>
+              <p>
+                I use AI coding tools as part of my workflow, and take
+                responsibility for reviewing, debugging, and understanding what
+                I ship.
+              </p>
+              <div className="education">
+                <span className="education-icon">
+                  <Icon name="code" size={20} />
+                </span>
+                <div>
+                  <strong>B.Tech · Electronics & Communication</strong>
+                  <span>Jaypee Institute of Information Technology</span>
+                  <small>2022 — 2026 · Noida, India</small>
+                </div>
+              </div>
+              <div className="scholar-note">
+                <Icon name="spark" size={17} />
+                <p>
+                  <strong>AWS AI & ML Scholar 2026</strong>
+                  <span>
+                    Selected among the top 4.5% of 100,000 applicants.
+                  </span>
+                </p>
+              </div>
+            </div>
+            <div className="skills-panel" id="skills" data-reveal>
+              <p className="eyebrow">MY WORKING TOOLKIT</p>
+              <p className="skills-intro">
+                Tools I’ve worked with across projects, coursework, and client
+                work.
+              </p>
+              {skills.map((skill) => (
+                <div className="skill-group" key={skill.title}>
+                  <span className="skill-icon">
+                    <Icon name={skill.icon} size={19} />
+                  </span>
+                  <div>
+                    <h3>{skill.title}</h3>
+                    <p>{skill.items}</p>
+                  </div>
+                </div>
+              ))}
+              <div className="toolkit-note">
+                <span className="tiny-dot" /> Learning continuously. Building
+                deliberately.
+              </div>
+            </div>
+          </div>
+        </section>
 
+        <section
+          id="certs"
+          className="certifications-section"
+          aria-labelledby="certs-title"
+          data-reveal
+        >
+          <div className="credentials-heading">
+            <p className="eyebrow">CONTINUED LEARNING</p>
+            <h2 id="certs-title">A few milestones along the way.</h2>
+          </div>
+          <div className="certification-grid">
+            <a
+              className="certification-card"
+              href="/certificates/ai-orchestration.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className="cert-logo astro-logo">
+                a<span>✳</span>
+              </span>
+              <div>
+                <span className="cert-issuer">ASTRONOMER</span>
+                <h3>AI Orchestration Fundamentals</h3>
+                <span className="cert-detail">Certified · December 2026</span>
+              </div>
+              <Icon name="arrow" size={16} />
+            </a>
+            <div className="certification-card">
+              <span className="cert-logo microsoft-logo" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+                <i />
+              </span>
+              <div>
+                <span className="cert-issuer">MICROSOFT</span>
+                <h3>Azure AI Cloud Developer Associate</h3>
+                <span className="cert-detail">
+                  Microsoft Certified · AI-200
+                </span>
+              </div>
+            </div>
+            <div className="certification-card">
+              <span className="cert-logo airflow-logo">
+                <Icon name="layers" size={26} />
+              </span>
+              <div>
+                <span className="cert-issuer">ASTRONOMER</span>
+                <h3>Apache Airflow</h3>
+                <span className="cert-detail">
+                  Certification · Workflow orchestration
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="contact"
+          className="contact-section"
+          aria-labelledby="contact-title"
+          data-reveal
+        >
+          <div className="contact-decoration" aria-hidden="true">
+            ✳
+          </div>
+          <p className="eyebrow">
+            <span className="status-dot" /> WHAT’S NEXT?
+          </p>
+          <h2 id="contact-title">
+            Good work starts
+            <br />
+            with a <span>conversation.</span>
+          </h2>
+          <p>
+            I’m looking for a team where I can contribute, keep learning,
+            <br className="desktop-break" /> and build useful AI systems. Have
+            something in mind?
+          </p>
+          <div className="contact-email">
+            <a href={`mailto:${email}`}>
+              {email}
+              <Icon name="arrow" size={25} />
+            </a>
+            <CopyEmail />
+          </div>
+          <div className="contact-links">
+            <ExternalLink href="https://www.linkedin.com/in/ananaychaudhry/">
+              LinkedIn
+            </ExternalLink>
+            <ExternalLink href={github}>GitHub</ExternalLink>
+            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
+              Resume <Icon name="arrow" size={15} />
+            </a>
+          </div>
+        </section>
       </main>
-    </div>
+      <footer className="container site-footer">
+        <a href="#home" className="wordmark" aria-label="Back to top">
+          ac<span>.</span>
+        </a>
+        <p>
+          © {new Date().getFullYear()} Ananay Chaudhry
+          <span>Built with curiosity & a little help from AI.</span>
+        </p>
+        <a href="#home" className="back-top">
+          BACK TO TOP <Icon name="down" size={14} />
+        </a>
+      </footer>
+    </>
   );
 }

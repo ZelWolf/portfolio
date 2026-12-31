@@ -1,20 +1,38 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const geistSans = Geist({
+const geistSans = localFont({
+  src: "./fonts/geist-latin.woff2",
   variable: "--font-geist-sans",
-  subsets: ["latin"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
+const geistMono = localFont({
+  src: "./fonts/geist-mono-latin.woff2",
   variable: "--font-geist-mono",
-  subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Ananay Chaudhry",
-  description: "Portfolio of Ananay Chaudhry, specializing in AI Engineering, MLOps, and secure model integrations.",
+  title: "Ananay Chaudhry — AI Engineer & Builder",
+  description:
+    "Junior AI engineer building practical LLM applications, thoughtful software, and experiments worth sharing. Explore Sentinel AI Trust Gateway, SentimentScope, and more.",
+  authors: [{ name: "Ananay Chaudhry" }],
+  openGraph: {
+    title: "Ananay Chaudhry — AI Engineer & Builder",
+    description:
+      "Practical AI. Thoughtful engineering. A selection of projects, experience, and things built out of curiosity.",
+    type: "website",
+    locale: "en_US",
+  },
+  twitter: { card: "summary_large_image" },
+  icons: { icon: "/icon.svg" },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#101210",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({
@@ -23,11 +41,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

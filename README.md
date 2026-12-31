@@ -79,6 +79,8 @@ Add an entry to `credentials`. `featured: true` places it in the highlighted row
 
 ## Contact form
 
+The form lives at **[ananay.me/contact](https://ananay.me/contact)**. The homepage and navigation link to this dedicated page. Its layout and metadata are in `app/contact/page.tsx`; the shared form implementation remains in `app/components/contact-form.tsx`.
+
 Set `CONTACT_FORM_KEY` in Vercel for the deployment environments that should accept submissions. The name matches the existing setting; no `NEXT_PUBLIC_` prefix is required. Redeploy after changing Vercel environment settings.
 
 The browser requests the form configuration from `/api/contact/config` when someone submits, then sends the form directly to Web3Forms. The route reads the environment setting at request time and uses `Cache-Control: no-store`. The key is never committed or placed in a build time client constant.

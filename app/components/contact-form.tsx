@@ -30,6 +30,10 @@ export function ContactForm() {
       formData.set("access_key", config.accessKey);
       formData.set("subject", "New message from Ananay’s portfolio");
       formData.set("from_name", "Portfolio contact form");
+      formData.set(
+        "page_url",
+        window.location.origin + window.location.pathname,
+      );
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         body: formData,

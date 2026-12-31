@@ -1,7 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { BrandLogo } from "./components/brand-logo";
-import { ContactForm } from "./components/contact-form";
 import { GatewayWorkbench } from "./components/gateway-workbench";
 import { Icon, type IconName } from "./components/icons";
 import { Navigation, RevealObserver } from "./components/interactive";
@@ -275,10 +275,10 @@ export default function Home() {
             <p className="micro-label">
               PERSONAL WEBSITE / {new Date().getFullYear()}
             </p>
-            <a className="availability" href="#contact">
+            <Link className="availability" href="/contact">
               <span className="status-dot" /> Open to opportunities{" "}
               <Icon name="arrow" size={13} />
-            </a>
+            </Link>
           </div>
           <div className="hero-grid">
             <div className="hero-identity">
@@ -624,8 +624,14 @@ export default function Home() {
               </div>
               <SocialLinks />
             </div>
-            <div data-reveal>
-              <ContactForm />
+            <div className="contact-invitation" data-reveal>
+              <p>
+                Tell me a little about the role or project, and how I can help.
+              </p>
+              <Link className="button button-primary" href="/contact">
+                Write a message <Icon name="arrow" size={16} />
+              </Link>
+              <span className="micro-label">ANANAY.ME/CONTACT</span>
             </div>
           </div>
         </section>

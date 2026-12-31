@@ -1,11 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { navigation } from "../content/portfolio";
 import { Icon } from "./icons";
 import { ThemeToggle } from "./theme-toggle";
 
-export function Navigation() {
+export function Navigation({
+  isContactPage = false,
+}: {
+  isContactPage?: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
   const toggle = useRef<HTMLButtonElement>(null);
@@ -47,34 +52,35 @@ export function Navigation() {
   return (
     <header className="site-header">
       <nav className="nav-inner shell" aria-label="Main navigation">
-        <a href="#home" className="wordmark" aria-label="Ananay Chaudhry, home">
+        <Link href="/" className="wordmark" aria-label="Ananay Chaudhry, home">
           ac<span>.</span>
           <span className="wordmark-note">
             ENGINEERING
             <br />& OTHER INTERESTS
           </span>
-        </a>
+        </Link>
         <div
           id="navigation-links"
           className={`nav-links ${open ? "is-open" : ""}`}
         >
           {navigation.map(({ id, label }) => (
-            <a
+            <Link
               key={id}
-              href={`#${id}`}
+              href={isContactPage ? `/#${id}` : `#${id}`}
               aria-current={active === id ? "location" : undefined}
               onClick={() => setOpen(false)}
             >
               {label}
-            </a>
+            </Link>
           ))}
-          <a
-            href="#contact"
+          <Link
+            href="/contact"
             className="nav-contact"
+            aria-current={isContactPage ? "page" : undefined}
             onClick={() => setOpen(false)}
           >
             Contact <Icon name="arrow" size={13} />
-          </a>
+          </Link>
         </div>
         <div className="nav-controls">
           <ThemeToggle />

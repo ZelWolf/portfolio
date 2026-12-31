@@ -272,9 +272,6 @@ export default function Home() {
       <main id="main" className="shell">
         <section id="home" className="hero" aria-labelledby="hero-title">
           <div className="hero-topline">
-            <p className="micro-label">
-              PERSONAL WEBSITE / {new Date().getFullYear()}
-            </p>
             <Link className="availability" href="/contact">
               <span className="status-dot" /> Open to opportunities{" "}
               <Icon name="arrow" size={13} />
@@ -296,11 +293,6 @@ export default function Home() {
               </div>
             </div>
             <div className="hero-details">
-              <span className="hero-annotation">
-                A bit about the person
-                <br />
-                <span>behind the code ↙</span>
-              </span>
               <p className="hero-description">{profile.introduction}</p>
               <a href="#projects" className="button button-primary">
                 See what I’m building <Icon name="down" size={16} />
@@ -313,26 +305,6 @@ export default function Home() {
                 {profile.location}
                 <span>Available for AI & backend roles</span>
               </div>
-            </div>
-          </div>
-          <div className="hero-index">
-            <p>
-              <Icon name="terminal" size={17} />
-              <span>Linux on the desk. Python in the editor.</span>
-            </p>
-            <div>
-              <a href="#projects">
-                <strong>{String(projects.length + 1).padStart(2, "0")}</strong>{" "}
-                PROJECTS
-              </a>
-              <a href="#experience">
-                <strong>{String(experience.length).padStart(2, "0")}</strong>{" "}
-                WORK ROLES
-              </a>
-              <a href="#credentials">
-                <strong>{String(credentials.length).padStart(2, "0")}</strong>{" "}
-                CREDENTIALS
-              </a>
             </div>
           </div>
         </section>
@@ -365,6 +337,14 @@ export default function Home() {
                   <span>{flagship.subtitle}</span>
                 </h3>
                 <p className="flagship-description">{flagship.description}</p>
+                <dl className="flagship-capabilities">
+                  {flagship.capabilities.map((capability) => (
+                    <div key={capability.title}>
+                      <dt>{capability.title}</dt>
+                      <dd>{capability.description}</dd>
+                    </div>
+                  ))}
+                </dl>
                 <Tags items={flagship.technologies} />
                 <div className="flagship-metrics">
                   {flagship.metrics.map((metric) => (
@@ -389,9 +369,12 @@ export default function Home() {
                       What I built <Icon name="chevron" size={14} />
                     </summary>
                     <p>
-                      An asynchronous FastAPI gateway with deterministic
-                      detection, a LangGraph policy workflow, SQLite audit logs,
-                      and a Streamlit dashboard. Packaged with Docker Compose.
+                      An asynchronous FastAPI reverse proxy with API key checks,
+                      rate limiting, Presidio and spaCy detection, intent
+                      classification, FastEmbed policy embeddings, ChromaDB
+                      retrieval, and a Groq safeguard judge. The gateway,
+                      persistent audit store, and Streamlit dashboard run with
+                      Docker Compose.
                     </p>
                   </details>
                   <details>
@@ -399,10 +382,11 @@ export default function Home() {
                       What I learned <Icon name="chevron" size={14} />
                     </summary>
                     <p>
-                      Fast rules and model reasoning solve different problems.
-                      The useful part was deciding when to stop early, when to
-                      ask for context, and how to evaluate both without hiding
-                      mistakes in one accuracy number.
+                      Retrieval quality changes the security decision. A policy
+                      that is missed never reaches the judge; an irrelevant one
+                      can cause a false block. I calibrated retrieval against
+                      the project’s test suite and kept early exits separate
+                      from the slower semantic path so both could be evaluated.
                     </p>
                   </details>
                 </div>
@@ -476,10 +460,9 @@ export default function Home() {
                 <em>And figuring things out.</em>
               </p>
               <p>
-                I studied Electronics and Communication Engineering at JIIT,
-                Noida. Somewhere between coursework, Python notebooks, and
-                fixing things on Linux, software became the part I wanted to
-                spend more time on.
+                My projects usually start with a problem I want to understand:
+                how a model behaves, why an API is slow, or whether a repetitive
+                task could be automated.
               </p>
               <p>
                 These days I’m interested in how language models fit into actual
@@ -494,12 +477,6 @@ export default function Home() {
                 I use AI coding tools, then review, debug, and test the work
                 myself.
               </p>
-              <div className="education-note">
-                <span className="micro-label">EDUCATION</span>
-                <strong>B.Tech, Electronics & Communication</strong>
-                <span>Jaypee Institute of Information Technology</span>
-                <span>2022 to 2026 · Noida, India</span>
-              </div>
             </div>
             <div className="toolkit" data-reveal>
               <div className="toolkit-heading">
@@ -507,7 +484,7 @@ export default function Home() {
                 <h3>The working toolkit</h3>
               </div>
               <p className="toolkit-description">
-                Used across projects, coursework, and client work.
+                Used across projects and client work.
               </p>
               {skills.map((group, index) => (
                 <div className="skill-group" key={group.title}>
@@ -640,7 +617,9 @@ export default function Home() {
         <a href="#home" className="footer-name">
           Ananay Chaudhry<span>AI · Backend · Automation</span>
         </a>
-        <span>© {new Date().getFullYear()} · Made on Linux.</span>
+        <span>
+          © {new Date().getFullYear()} {profile.name}
+        </span>
         <a href="#home" className="back-top">
           Back to top <Icon name="down" size={14} />
         </a>

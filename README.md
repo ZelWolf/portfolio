@@ -1,6 +1,6 @@
 # Ananay Chaudhry | Portfolio
 
-A personal engineering portfolio with dark and light themes, selected projects, work experience, credentials, and a Web3Forms contact form. Built with Next.js 16, React 19, TypeScript, and CSS. Fonts are self hosted: Instrument Serif for headings and Geist for body text and labels.
+A personal engineering portfolio with dark and light themes, selected projects, work experience, credentials, and a Web3Forms contact form. Built with Next.js 16, React 19, TypeScript, and CSS. Fonts are self hosted: Bricolage Grotesque for headings and Geist for body text and labels.
 
 ## Development
 
@@ -24,19 +24,19 @@ npm start
 
 Edit **`app/content/portfolio.ts`**. This is the starting point for most updates:
 
-| Export          | Content                                                        |
-| --------------- | -------------------------------------------------------------- |
-| `profile`       | Introduction, role labels, location, social links              |
-| `flagship`      | Featured project, repository, technologies, evaluation results |
-| `projects`      | Additional project cards                                       |
-| `experience`    | Work history and achievements                                  |
-| `skills`        | Toolkit groups                                                 |
-| `credentials`   | Certifications and scholarship                                 |
-| `contributions` | Published open source work                                     |
+| Export          | Content                                                                                 |
+| --------------- | --------------------------------------------------------------------------------------- |
+| `profile`       | Introduction, role labels, location, social links                                       |
+| `flagship`      | Featured project, policy RAG capabilities, repository, technologies, evaluation results |
+| `projects`      | Additional project cards                                                                |
+| `experience`    | Work history and achievements                                                           |
+| `skills`        | Toolkit groups                                                                          |
+| `credentials`   | Certifications and scholarship                                                          |
+| `contributions` | Published open source work                                                              |
 
 ### Add a project
 
-Add an entry to `projects`. Use a unique `id` and at least one `live` or `repository` link. A new card and project count are generated automatically.
+Add an entry to `projects`. Use a unique `id` and at least one `live` or `repository` link. A new card is generated automatically.
 
 ```ts
 {

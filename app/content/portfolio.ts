@@ -23,11 +23,37 @@ export type Project = {
 
 export const flagship = {
   name: "Sentinel",
-  subtitle: "AI Trust Gateway",
+  subtitle: "Company policy RAG for LLM security",
   repository: "https://github.com/ZelWolf/ai-trust-gateway",
   description:
-    "An inspection layer between an application and its language model. Finds sensitive data, checks intent against a policy, and decides what can go through.",
-  technologies: ["Python", "FastAPI", "LangGraph", "ChromaDB", "Docker"],
+    "A security gateway that evaluates LLM requests against a company’s own policies. It combines deterministic data protection with intent classification, policy retrieval, and an LLM judge before a request reaches the application’s model.",
+  technologies: [
+    "Python",
+    "FastAPI",
+    "LangGraph",
+    "Policy RAG",
+    "ChromaDB",
+    "FastEmbed",
+    "Groq",
+    "Docker",
+  ],
+  capabilities: [
+    {
+      title: "Company policy knowledge base",
+      description:
+        "Chunks and embeds company policy documents with FastEmbed. ChromaDB retrieves the relevant passages for the classified request intent.",
+    },
+    {
+      title: "Conditional LangGraph workflow",
+      description:
+        "Presidio and rules redact PII or stop exposed credentials first. Benign intents take a fast path; requests needing policy analysis go to retrieval and a separate safeguard judge.",
+    },
+    {
+      title: "Policy grounded enforcement",
+      description:
+        "The judge evaluates the request against retrieved rules. The gateway allows, redacts, or blocks it, with asynchronous SQLite audit logs and a Streamlit monitoring dashboard.",
+    },
+  ],
   metrics: [
     { value: "150", label: "evaluation cases" },
     { value: "96.7%", label: "decision accuracy" },
@@ -80,7 +106,7 @@ export const experience = [
       "Modernized a WordPress property platform with Next.js, React, and a Laravel backend. Took features from API integration through deployment, using AI coding tools with manual review.",
     points: [
       "Shipped radius search, property filters, HubSpot integration, and technical SEO.",
-      "Reduced featured property load time from 8.35s to 4.2s in development benchmarks through caching and request optimization.",
+      "Reduced featured property load time by 49.7% in development benchmarks through caching and request optimization.",
     ],
     technologies: ["Next.js", "React", "REST APIs", "Laravel integration"],
   },
@@ -141,6 +167,10 @@ export const skills = [
   {
     title: "Web & interfaces",
     items: ["JavaScript", "React", "Next.js", "TypeScript", "Streamlit"],
+  },
+  {
+    title: "AI development tools",
+    items: ["OpenAI Codex", "Claude Code", "Cursor"],
   },
 ];
 

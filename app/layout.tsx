@@ -14,16 +14,10 @@ const geistMono = localFont({
   display: "swap",
 });
 
-const instrumentSerif = localFont({
-  src: [
-    { path: "./fonts/instrument-serif.ttf", weight: "400", style: "normal" },
-    {
-      path: "./fonts/instrument-serif-italic.ttf",
-      weight: "400",
-      style: "italic",
-    },
-  ],
-  variable: "--font-editorial",
+const displayFont = localFont({
+  src: "./fonts/bricolage-grotesque.ttf",
+  weight: "200 800",
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -61,7 +55,7 @@ export default function RootLayout({
       lang="en"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable} ${displayFont.variable}`}
     >
       <head>
         <script

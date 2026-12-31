@@ -307,6 +307,8 @@ svg {
   gap: 70px;
   margin-top: 56px;
   padding-bottom: 58px;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
 }
 .hero-greeting {
   color: var(--muted);
@@ -314,11 +316,11 @@ svg {
   margin-bottom: 14px;
 }
 h1 {
-  font-family: var(--font-editorial), Georgia, serif;
-  font-size: clamp(90px, 9.4vw, 128px);
-  font-weight: 400;
-  line-height: 0.91;
-  letter-spacing: -3px;
+  font-family: var(--font-display), Arial, sans-serif;
+  font-size: clamp(72px, 7.3vw, 102px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -4px;
 }
 h1 > span:not(.name-period) {
   color: var(--text);
@@ -347,20 +349,6 @@ h1 > span:not(.name-period) {
 .hero-details {
   padding-top: 0;
   position: relative;
-}
-.hero-annotation {
-  display: block;
-  font-family: var(--font-editorial), Georgia, serif;
-  font-style: italic;
-  font-size: 21px;
-  line-height: 1.2;
-  color: var(--accent);
-  transform: rotate(-5deg);
-  margin: 0 0 33px 150px;
-  width: max-content;
-}
-.hero-annotation > span {
-  padding-left: 14px;
 }
 .hero-description {
   max-width: 370px;
@@ -409,48 +397,6 @@ h1 > span:not(.name-period) {
   padding-left: 10px;
   margin-left: 2px;
 }
-.hero-index {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  align-items: center;
-  border-block: 1px solid var(--border);
-  padding-block: 23px;
-}
-.hero-index > p {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--muted);
-  font-size: 11px;
-}
-.hero-index > p svg {
-  color: var(--accent);
-}
-.hero-index > div {
-  display: flex;
-  align-items: center;
-  gap: 30px;
-}
-.hero-index a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font:
-    8px var(--font-geist-mono),
-    monospace;
-  letter-spacing: 0.5px;
-  color: var(--muted);
-  min-height: 30px;
-}
-.hero-index a:hover {
-  color: var(--accent);
-}
-.hero-index strong {
-  font-weight: 400;
-  font-size: 16px;
-  color: var(--text);
-}
 .section {
   padding-top: 88px;
 }
@@ -473,11 +419,11 @@ h1 > span:not(.name-period) {
   color: var(--accent);
 }
 .section-heading h2 {
-  font-family: var(--font-editorial), Georgia, serif;
-  font-size: 43px;
-  font-weight: 400;
+  font-family: var(--font-display), Arial, sans-serif;
+  font-size: 35px;
+  font-weight: 550;
   line-height: 1.1;
-  letter-spacing: -0.7px;
+  letter-spacing: -1.4px;
 }
 .section-heading h2 > span {
   color: var(--accent);
@@ -556,6 +502,63 @@ h1 > span:not(.name-period) {
   color: var(--muted);
   margin-top: 21px;
   max-width: 400px;
+}
+.flagship-capabilities {
+  margin: 23px 0 0;
+  display: grid;
+  gap: 18px;
+}
+.flagship-capabilities dt {
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--text);
+  margin-bottom: 5px;
+}
+.flagship-capabilities dd {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.85;
+  color: var(--muted);
+}
+.policy-context {
+  padding: 16px 14px;
+  margin-top: 15px;
+  background: var(--accent-wash);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
+  border-radius: 3px;
+}
+.policy-context > .micro-label {
+  font-size: 7px;
+}
+.policy-context h4 {
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 8px;
+}
+.policy-context > p {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-top: 8px;
+}
+.policy-source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font:
+    7px var(--font-geist-mono),
+    monospace;
+  color: var(--muted);
+  margin-top: 12px;
+}
+.policy-context > small {
+  display: block;
+  font-size: 8px;
+  line-height: 1.7;
+  color: var(--subtle);
+  margin-top: 10px;
 }
 .tags {
   display: flex;
@@ -978,7 +981,7 @@ h1 > span:not(.name-period) {
   color: var(--accent);
 }
 .generic-project-name {
-  font-family: var(--font-editorial), Georgia, serif;
+  font-family: var(--font-display), Arial, sans-serif;
   font-size: 33px;
   line-height: 1.1;
   text-align: center;
@@ -1007,8 +1010,8 @@ h1 > span:not(.name-period) {
   color: #3a4335;
 }
 .zeltrail-type {
-  font-family: var(--font-editorial), Georgia, serif;
-  font-size: 35px;
+  font-family: var(--font-display), Arial, sans-serif;
+  font-size: 27px;
   line-height: 0.95;
   position: relative;
   top: 60px;
@@ -1097,8 +1100,8 @@ h1 > span:not(.name-period) {
   color: #e7dac6;
 }
 .utility-name {
-  font-family: var(--font-editorial), Georgia, serif;
-  font-size: 34px;
+  font-family: var(--font-display), Arial, sans-serif;
+  font-size: 28px;
   line-height: 1;
   padding-top: 49px;
   text-align: center;
@@ -1284,8 +1287,8 @@ h1 > span:not(.name-period) {
   gap: 95px;
 }
 .about-opening {
-  font-family: var(--font-editorial), Georgia, serif;
-  font-size: 39px;
+  font-family: var(--font-display), Arial, sans-serif;
+  font-size: 32px;
   line-height: 1.13;
   letter-spacing: -0.5px;
   margin-bottom: 24px;
@@ -1298,26 +1301,6 @@ h1 > span:not(.name-period) {
   line-height: 1.95;
   color: var(--muted);
   margin-bottom: 17px;
-}
-.education-note {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  border-top: 1px solid var(--border);
-  margin-top: 24px;
-  padding-top: 22px;
-}
-.education-note > .micro-label {
-  font-size: 8px;
-  margin-bottom: 4px;
-}
-.education-note strong {
-  font-size: 11px;
-  font-weight: 500;
-}
-.education-note > span:not(.micro-label) {
-  font-size: 10px;
-  color: var(--muted);
 }
 .toolkit {
   padding: 25px;
@@ -1544,8 +1527,8 @@ a.credential-card:hover {
   gap: 80px;
 }
 .contact-title {
-  font-family: var(--font-editorial), Georgia, serif;
-  font-size: 58px;
+  font-family: var(--font-display), Arial, sans-serif;
+  font-size: 40px;
   line-height: 1;
   letter-spacing: -1px;
 }
@@ -1610,7 +1593,7 @@ a.credential-card:hover {
   gap: 85px;
 }
 .contact-page h1 {
-  font-size: clamp(60px, 6.2vw, 83px);
+  font-size: clamp(42px, 4.2vw, 58px);
   line-height: 1;
   letter-spacing: -1.5px;
   margin-top: 19px;
@@ -1634,7 +1617,7 @@ a.credential-card:hover {
     grid-template-columns: 1fr;
   }
   .contact-page h1 {
-    font-size: 59px;
+    font-size: 54px;
   }
 }
 @media (max-width: 600px) {
@@ -1647,7 +1630,7 @@ a.credential-card:hover {
     gap: 30px;
   }
   .contact-page h1 {
-    font-size: clamp(53px, 15vw, 72px);
+    font-size: clamp(36px, 10vw, 50px);
   }
   .contact-page .contact-form {
     padding-top: 0;
@@ -1842,14 +1825,11 @@ a.credential-card:hover {
     gap: 110px;
   }
   h1 {
-    font-size: 144px;
+    font-size: 116px;
   }
   .hero-description {
     font-size: 16px;
     max-width: 390px;
-  }
-  .hero-annotation {
-    margin-bottom: 36px;
   }
   .hero {
     padding-top: 50px;
@@ -1882,20 +1862,10 @@ a.credential-card:hover {
     grid-template-columns: 1.15fr 1fr;
   }
   h1 {
-    font-size: 108px;
+    font-size: 84px;
   }
   .hero-description {
     font-size: 14px;
-  }
-  .hero-annotation {
-    font-size: 19px;
-    margin-left: 110px;
-  }
-  .hero-index > div {
-    gap: 20px;
-  }
-  .hero-index > p {
-    font-size: 10px;
   }
   .flagship-copy {
     padding: 27px 24px;
@@ -2016,7 +1986,7 @@ a.credential-card:hover {
     margin-top: 44px;
   }
   h1 {
-    font-size: 91px;
+    font-size: 70px;
   }
   .hero-greeting {
     font-size: 13px;
@@ -2031,11 +2001,6 @@ a.credential-card:hover {
   .hero-description {
     font-size: 12px;
   }
-  .hero-annotation {
-    font-size: 18px;
-    margin-left: 60px;
-    margin-bottom: 24px;
-  }
   .hero-details > .button {
     font-size: 11px;
     gap: 14px;
@@ -2049,23 +2014,6 @@ a.credential-card:hover {
     padding-left: 13px;
     width: 100%;
     margin-left: 0;
-  }
-  .hero-index {
-    padding-block: 19px;
-  }
-  .hero-index > p {
-    font-size: 9px;
-    gap: 7px;
-  }
-  .hero-index > div {
-    gap: 15px;
-  }
-  .hero-index a {
-    font-size: 6px;
-    gap: 5px;
-  }
-  .hero-index strong {
-    font-size: 14px;
   }
   .section {
     padding-top: 72px;
@@ -2267,7 +2215,7 @@ a.credential-card:hover {
     grid-template-columns: 0.85fr 1.15fr;
   }
   .contact-title {
-    font-size: 49px;
+    font-size: 40px;
   }
   .contact-copy > p:not(.contact-title) {
     font-size: 12px;
@@ -2379,10 +2327,6 @@ a.credential-card:hover {
   .hero-topline {
     gap: 12px;
   }
-  .hero-topline > .micro-label {
-    font-size: 6px;
-    letter-spacing: 0.6px;
-  }
   .availability {
     font-size: 8px;
     gap: 6px;
@@ -2405,9 +2349,9 @@ a.credential-card:hover {
     margin-bottom: 16px;
   }
   h1 {
-    font-size: clamp(86px, 23vw, 126px);
+    font-size: clamp(55px, 15.7vw, 86px);
     letter-spacing: -2px;
-    line-height: 0.88;
+    line-height: 1.04;
   }
   .hero-roles {
     margin-top: 23px;
@@ -2416,9 +2360,6 @@ a.credential-card:hover {
   }
   .hero-roles > span {
     gap: 13px;
-  }
-  .hero-annotation {
-    display: none;
   }
   .hero-description {
     font-size: 13px;
@@ -2449,27 +2390,6 @@ a.credential-card:hover {
     padding-left: 9px;
     margin-left: 2px;
   }
-  .hero-index {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 17px;
-    padding-block: 18px;
-  }
-  .hero-index > p {
-    font-size: 10px;
-    gap: 8px;
-  }
-  .hero-index > div {
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .hero-index a {
-    font-size: 7px;
-    gap: 7px;
-  }
-  .hero-index strong {
-    font-size: 17px;
-  }
   .section {
     padding-top: 58px;
   }
@@ -2486,7 +2406,7 @@ a.credential-card:hover {
     font-size: 9px;
   }
   .section-heading h2 {
-    font-size: clamp(32px, 8.8vw, 43px);
+    font-size: clamp(26px, 7vw, 34px);
     letter-spacing: -0.6px;
   }
   .section-heading > p {
@@ -2690,7 +2610,7 @@ a.credential-card:hover {
     font-size: 9px;
   }
   .zeltrail-type {
-    font-size: 38px;
+    font-size: 27px;
     top: 65px;
     left: 22px;
   }
@@ -2714,7 +2634,7 @@ a.credential-card:hover {
     font-size: 8px;
   }
   .utility-name {
-    font-size: 38px;
+    font-size: 28px;
   }
   .utility-icons {
     gap: 17px;
@@ -2798,18 +2718,12 @@ a.credential-card:hover {
     gap: 30px;
   }
   .about-opening {
-    font-size: 39px;
+    font-size: 32px;
     margin-bottom: 24px;
   }
   .about-copy > p:not(.about-opening) {
     font-size: 12px;
     margin-bottom: 16px;
-  }
-  .education-note strong {
-    font-size: 11px;
-  }
-  .education-note > span:not(.micro-label) {
-    font-size: 10px;
   }
   .toolkit {
     padding: 24px 21px;
@@ -2869,7 +2783,7 @@ a.credential-card:hover {
     padding-top: 28px;
   }
   .contact-title {
-    font-size: 57px;
+    font-size: 40px;
   }
   .contact-copy > p:not(.contact-title) {
     font-size: 12px;
@@ -3019,5 +2933,51 @@ a.credential-card:hover {
   .will-reveal {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Upright display typography with enough weight for small screens. */
+.about-opening,
+.contact-title,
+.zeltrail-type,
+.utility-name,
+.generic-project-name {
+  font-weight: 550;
+}
+.about-opening em,
+.contact-title em,
+.contact-page h1 em,
+.zeltrail-type em,
+.utility-name em {
+  font-style: normal;
+}
+
+.policy-context blockquote {
+  margin: 13px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--bg);
+}
+.policy-context blockquote .micro-label {
+  font-size: 6px;
+}
+.policy-context blockquote p {
+  font-size: 10px;
+  line-height: 1.8;
+  margin-top: 7px;
+}
+.stage-description {
+  min-height: 74px;
+}
+@media (max-width: 600px) {
+  .stage-description {
+    min-height: 126px;
+  }
+  .flagship-capabilities dd {
+    font-size: 11px;
+  }
+  .contact-title {
+    font-size: clamp(32px, 10vw, 40px);
   }
 }

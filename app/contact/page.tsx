@@ -78,7 +78,9 @@ export default function ContactPage() {
           {profile.name}
           <span>AI · Backend · Automation</span>
         </Link>
-        <span>© {new Date().getFullYear()} · Made on Linux.</span>
+        <span>
+          © {new Date().getFullYear()} {profile.name}
+        </span>
         <Link href="/" className="text-link">
           Back to portfolio <Icon name="arrow" size={14} />
         </Link>
